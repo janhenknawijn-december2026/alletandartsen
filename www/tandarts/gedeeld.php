@@ -73,7 +73,7 @@ function pagina_kop(string $titel, string $oms, string $url, ?string $foto = nul
 <?php if ($foto): ?><meta property="og:image" content="<?= e($foto) ?>">
 <?php endif ?>
 <link href="/fonts/nunito.css" rel="stylesheet">
-<link href="/tandarts/pagina.css" rel="stylesheet">
+<link href="/tandarts/pagina.css?v=<?= filemtime(__DIR__ . '/pagina.css') ?>" rel="stylesheet">
 <?php if ($schema): ?><script type="application/ld+json"><?= json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?></script>
 <?php endif ?>
 </head>

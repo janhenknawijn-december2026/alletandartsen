@@ -33,8 +33,29 @@ header p{margin:0 0 16px;color:#c9d6ee;max-width:60ch}
 .search input{height:52px;border-radius:14px;border:0;padding:0 16px;font-size:16px;color:#14213a;background:#fff;width:100%}
 .search select{height:52px;border-radius:14px;border:0;padding:0 10px;font-size:16px;background:#fff;color:#14213a}
 .hint{font-size:13px;color:#b7c6e3;margin-top:8px;min-height:1.3em}
+/* Filmpje: op de telefoon tussen logo en titel, op een breed scherm rechts naast de tekst */
+header{position:relative;overflow:hidden}
+header .wrap{position:relative;z-index:1}
+.film{position:absolute;left:0;right:0;top:62px;height:min(52vw,340px)}
+.film video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.film::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,transparent 65%,var(--navy))}
+header .logo{margin-bottom:calc(min(52vw,340px) + 12px)}
+.pauze{position:absolute;z-index:2;right:12px;top:74px;width:44px;height:44px;border:0;border-radius:22px;background:rgba(19,49,92,.7);color:#fff;cursor:pointer;display:grid;place-items:center}
+.pauze[hidden]{display:none}
+.pauze svg{width:18px;height:18px;fill:currentColor}
+@media (min-width:860px){
+  header{min-height:440px;display:flex;align-items:center}
+  header .wrap{width:100%}
+  header .wrap>*{max-width:430px}
+  header .logo{margin-bottom:28px}
+  .film{left:50%;top:0;height:100%}
+  .film::after{background:linear-gradient(to right,var(--navy),transparent 32%)}
+  .pauze{top:auto;bottom:14px;right:14px}
+}
 </style>
 <header>
+  <div class="film" aria-hidden="true"><video id="film" muted loop playsinline preload="none" poster="media/lach.jpg" tabindex="-1"></video></div>
+  <button class="pauze" id="pauze" type="button" aria-label="Filmpje pauzeren" hidden><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 2h4v14H3zM11 2h4v14h-4z"/></svg></button>
   <div class="wrap">
     <div class="logo"><svg viewBox="0 0 100 92" aria-hidden="true"><path d="M50 90C22 68 3 52 3 30 3 14 15 3 29 3c9 0 16 5 21 12C55 8 62 3 71 3c14 0 26 11 26 27 0 22-19 38-47 60z" fill="#1ee3a4"/></svg>alletandartsen.nl</div>
     <h1>Vind een tandarts bij jou in de buurt</h1>
@@ -49,6 +70,20 @@ header p{margin:0 0 16px;color:#c9d6ee;max-width:60ch}
     <div class="hint" id="hint"></div>
   </div>
 </header>
+<script>
+{
+  // Speelt niet vanzelf bij 'minder beweging' of databesparing: dan blijft de foto staan tot iemand op afspelen drukt
+  const v=document.getElementById("film"),b=document.getElementById("pauze");
+  v.muted=true;
+  const laad=()=>{if(!v.src)v.src=innerWidth<860?"media/lach-854.mp4":"media/lach-1280.mp4"};
+  const speel=()=>{laad();v.play().catch(()=>{})};
+  const knop=()=>{const p=v.paused;b.setAttribute("aria-label",p?"Filmpje afspelen":"Filmpje pauzeren");b.querySelector("path").setAttribute("d",p?"M4 2l12 7-12 7z":"M3 2h4v14H3zM11 2h4v14h-4z")};
+  v.addEventListener("play",knop);v.addEventListener("pause",knop);
+  b.addEventListener("click",()=>v.paused?speel():v.pause());
+  knop();b.hidden=false;
+  if(!matchMedia("(prefers-reduced-motion:reduce)").matches&&!navigator.connection?.saveData)speel();
+}
+</script>
 
 <style>
 .bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}

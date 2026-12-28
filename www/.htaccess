@@ -18,10 +18,13 @@ RewriteRule ^(beheer-data|private)/ - [F,L]
   ExpiresActive On
   ExpiresByType font/woff2 "access plus 1 year"
   ExpiresByType text/css "access plus 1 week"
+  ExpiresByType video/mp4 "access plus 1 month"
+  ExpiresByType image/jpeg "access plus 1 week"
   ExpiresByType application/json "access plus 1 hour"
   ExpiresByType text/html "access plus 0 seconds"
 </IfModule>
 AddType font/woff2 .woff2
+AddType video/mp4 .mp4
 
 # Beveiliging
 <IfModule mod_headers.c>

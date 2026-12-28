@@ -230,6 +230,46 @@ function uuid_of(array $row): string
     return (string)end($parts);
 }
 
+// Kernwoorden die we van onze eigen sites hebben overgenomen (kernwoorden.json), per praktijk.
+// Ze gelden zolang er in de backoffice niets anders is gekozen.
+function kernwoorden_basis(): array
+{
+    static $k = null;
+    if ($k === null) {
+        $raw = @file_get_contents(DATA_DIR . '/kernwoorden.json');
+        $k = $raw ? (json_decode($raw, true)['kw'] ?? []) : [];
+    }
+    return $k;
+}
+
+// De kernwoorden van een praktijk: jouw keuze in de backoffice gaat voor (ook als je alles uitvinkt).
+function kernwoorden_van(string $u, ?array $o): array
+{
+    if ($o && $o['kernwoorden'] !== null && $o['kernwoorden'] !== '') {
+        return json_decode($o['kernwoorden'], true) ?: [];
+    }
+    return kernwoorden_basis()[$u] ?? [];
+}
+
+// Herkenningsteken van de bronbestanden; verandert het, dan wordt data.json opnieuw opgebouwd.
+// Verhoog v als rebuild_public_json andere gegevens gaat schrijven.
+function bron_versie(): string
+{
+    return 'v2-' . @filemtime(DATA_DIR . '/zorgscore.json') . '-' . @filemtime(DATA_DIR . '/kernwoorden.json');
+}
+
+// Voor data.php zolang de backoffice nog niet is ingesteld: Zorgscore met alleen de overgenomen kernwoorden.
+function publiek_zonder_backoffice(): array
+{
+    $z = zorgscore();
+    foreach ($z['p'] as &$r) {
+        $r[13] = null;
+        $r[14] = 0;
+        $r[15] = kernwoorden_basis()[uuid_of($r)] ?? [];
+    }
+    return $z;
+}
+
 function overrides(): array
 {
     $out = [];
@@ -283,20 +323,27 @@ function rebuild_public_json(): int
                 $r[4] = $g; $r[5] = $n; $r[6] = 'Google'; $r[12] = [['Google', $g, $n]];
             }
         }
+        $kw = kernwoorden_van($u, $o);
         // 13: profiel, alleen voor Lieve Tandartsen en praktijken met abonnement
         $prof = null;
-        if ($o && ((int)$r[8] === 1 || isset($ab[$u]))) {
+        if ((int)$r[8] === 1 || isset($ab[$u])) {
+            $p = $o ?? [];
             $prof = array_filter([
-                'foto' => $o['foto'] ?: null,
-                'oms' => $o['omschrijving'] ?: null,
-                'kw' => $o['kernwoorden'] ? json_decode($o['kernwoorden'], true) : null,
-                'med' => $o['medewerkers'] ?: null,
-                'tel' => $o['telefoon'] ?: null,
-                'nieuw' => (int)$o['nieuw'] === 1 ? 1 : null,
+                'foto' => ($p['foto'] ?? '') ?: null,
+                'oms' => ($p['omschrijving'] ?? '') ?: null,
+                'kw' => $kw ?: null,
+                'med' => ($p['medewerkers'] ?? '') ?: null,
+                'tel' => ($p['telefoon'] ?? '') ?: null,
+                'nieuw' => (int)($p['nieuw'] ?? 0) === 1 ? 1 : null,
             ], fn($v) => $v !== null && $v !== []);
         }
         $r[13] = $prof ?: null;
         $r[14] = isset($ab[$u]) ? 1 : 0;   // uitgelicht
+        // 15: kernwoorden om op te filteren
+        if ($o && (int)$o['nieuw'] === 1 && !in_array('Nieuwe patiënten welkom', $kw, true)) {
+            $kw[] = 'Nieuwe patiënten welkom';
+        }
+        $r[15] = $kw;
         $rows[] = $r;
     }
     $out = ['stamp' => $z['stamp'], 'p' => $rows];
@@ -304,15 +351,14 @@ function rebuild_public_json(): int
     file_put_contents($tmp, json_encode($out, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
     rename($tmp, PUBLIC_JSON);
     setting('rebuilt_at', date('Y-m-d H:i:s'));
-    setting('rebuilt_from', (string)@filemtime(DATA_DIR . '/zorgscore.json'));
+    setting('rebuilt_from', bron_versie());
     return count($rows);
 }
 
 // Na een nieuwe wekelijkse update opnieuw opbouwen
 function rebuild_if_stale(): void
 {
-    $m = (string)@filemtime(DATA_DIR . '/zorgscore.json');
-    if (!is_file(PUBLIC_JSON) || setting('rebuilt_from') !== $m) {
+    if (!is_file(PUBLIC_JSON) || setting('rebuilt_from') !== bron_versie()) {
         rebuild_public_json();
     }
 }

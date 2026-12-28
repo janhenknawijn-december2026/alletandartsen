@@ -104,6 +104,10 @@ header .logo{margin-bottom:calc(min(52vw,340px) + 12px)}
 
 <style>
 main{padding:14px 16px 40px}
+.kwf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}.kwf[hidden]{display:none}.kwf b{font-size:15px;margin-right:2px}
+@media (max-width:700px){.kwf{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 10px;padding:4px 16px}.kwf b{flex:none}}
+.tag.k{background:var(--soft);color:var(--ink)}
+.verder{margin:0 0 12px;color:var(--mute)}
 .count{font-weight:800;margin:2px 0 12px}
 .list{display:grid;gap:10px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;cursor:pointer;text-align:left;color:inherit;width:100%}
@@ -120,6 +124,7 @@ main{padding:14px 16px 40px}
 .zsw small{font-size:10.5px;color:var(--mute);line-height:1.2}
 .km{font-weight:900;font-size:13px;margin-top:3px}
 .more{display:block;margin:16px auto 0;height:48px;padding:0 24px;border-radius:24px;border:0;background:var(--navy2);color:#fff;font-weight:800;cursor:pointer}
+.more[hidden]{display:none}
 .empty{padding:30px;text-align:center;color:var(--mute)}
 .src{font-size:13px;color:var(--mute);margin-top:22px}
 .tag.u{background:var(--soft);color:var(--navy2)}
@@ -129,6 +134,7 @@ main{padding:14px 16px 40px}
 .kws{display:flex;flex-wrap:wrap;gap:6px}.kws span{background:var(--pinkbg);color:var(--pink);border-radius:99px;padding:4px 10px;font-weight:800;font-size:14px}
 </style>
 <main class="wrap">
+  <div class="kwf" id="kwf" role="group" aria-label="Filter op kernwoorden" hidden></div>
   <div class="count" id="count">Praktijken laden…</div>
   <div class="list" id="list"></div>
   <button class="more" id="more" type="button" hidden>Toon meer</button>
@@ -171,7 +177,8 @@ const $=i=>document.getElementById(i),esc=t=>String(t??"").replace(/[&<>"']/g,c=
 const kx=Math.cos(52.5*Math.PI/180)*111.32,ky=110.57;
 const km=(a,b,c,d)=>Math.hypot((c-a)*ky,(d-b)*kx);
 let P=[],TOWNS={},PC={},here=null,shown=30;
-const st={lief:false,ver:false,s8:false};
+const st={lief:false,ver:false,s8:false},kw=new Set();
+const KW=["Angstbehandeling","Narcosebehandeling","Lachgasbehandeling","Orthodontie","Onzichtbare beugels","Implantaten","Snurken en apneu","Nieuwe patiënten welkom","Kindertandarts","Avond- of weekendopening"];
 const fmt=n=>String(n).replace(".",",");
 const ini=n=>n.replace(/^(Tandartsen?praktijk|Tandarts|TCN \|)\s*/i,"").split(/\s+/).filter(w=>/^[A-ZÀ-Ý0-9]/.test(w)).slice(0,2).map(w=>w[0]).join("")||n[0];
 function zs(p,d){
@@ -184,11 +191,11 @@ function locate(){
   here=hit?{c:hit,label}:null;
   $("hint").textContent=v&&!hit?"Die plaats of postcode staat er nog niet in. Probeer een plaatsnaam uit de lijst.":"";
 }
-function list(){
+function list(overal){
   const max=+$("straal").value,nm=$("naam").value.trim().toLowerCase(),srt=$("sort").value;
   let L=P.map(p=>({...p,d:here?km(here.c[0],here.c[1],p.lat,p.lon):null}));
-  if(here)L=L.filter(p=>p.d<=max);
-  L=L.filter(p=>(!st.lief||p.lief)&&(!st.ver||p.ver)&&(!st.s8||(p.n>0&&p.s>=8))&&(!nm||p.name.toLowerCase().includes(nm)||p.town.toLowerCase().includes(nm)));
+  if(here&&!overal)L=L.filter(p=>p.d<=max);
+  L=L.filter(p=>(!st.lief||p.lief)&&(!st.ver||p.ver)&&(!st.s8||(p.n>0&&p.s>=8))&&[...kw].every(k=>p.kw.includes(k))&&(!nm||p.name.toLowerCase().includes(nm)||p.town.toLowerCase().includes(nm)));
   const by={afstand:here?(a,b)=>a.d-b.d:(a,b)=>b.lief-a.lief||b.n-a.n,score:(a,b)=>b.s-a.s||b.n-a.n,reviews:(a,b)=>b.n-a.n};
   L.sort(by[srt]);
   // Maximaal drie uitgelichte praktijken (met abonnement) bovenaan, de rest in de gekozen volgorde
@@ -197,11 +204,13 @@ function list(){
 }
 function render(){
   const L=list();
+  // Niets binnen de straal? Toon dan de vijf dichtstbijzijnde praktijken die wel passen
+  const ver=!L.length&&here?list(true).sort((a,b)=>a.d-b.d).slice(0,5):[];
   $("count").textContent=`${L.length} praktijk${L.length==1?"":"en"}${here?` binnen ${+$("straal").value>100?"heel Nederland":$("straal").value+" km"} van ${here.label}`:" in Nederland"}`;
-  $("list").innerHTML=L.length?L.slice(0,shown).map(p=>`<button class="card${p.lief?" lief":""}" data-id="${p.id}" type="button">
+  $("list").innerHTML=(ver.length?`<p class="verder">${ver.length==1?"Dit is de dichtstbijzijnde praktijk die wel past":"Dit zijn de dichtstbijzijnde praktijken die wel passen"}:</p>`:"")+(L.length||ver.length?(ver.length?ver:L.slice(0,shown)).map(p=>`<button class="card${p.lief?" lief":""}" data-id="${p.id}" type="button">
    <div><h3>${esc(p.name)}</h3><div class="meta">${esc(p.town)}</div>
-   <div class="tags">${p.top?'<span class="tag u">Uitgelicht</span>':""}${p.lief?'<span class="tag">♥ De Lieve Tandarts</span>':""}${p.ver?'<span class="tag v">✓ Geverifieerd</span>':""}</div></div>
-   ${zs(p,p.d)}</button>`).join(""):'<div class="empty">Geen praktijken gevonden. Kies een grotere straal of zet een filter uit.</div>';
+   <div class="tags">${p.top?'<span class="tag u">Uitgelicht</span>':""}${p.lief?'<span class="tag">♥ De Lieve Tandarts</span>':""}${p.ver?'<span class="tag v">✓ Geverifieerd</span>':""}${p.kw.filter(k=>kw.has(k)).map(k=>`<span class="tag k">${esc(k)}</span>`).join("")}</div></div>
+   ${zs(p,p.d)}</button>`).join(""):'<div class="empty">Geen praktijken gevonden. Kies een grotere straal of zet een filter uit.</div>');
   $("more").hidden=L.length<=shown;
 }
 function profiel(id){
@@ -213,8 +222,10 @@ function profiel(id){
   ${p.lief?'<div class="lief-banner"><b>♥ De Lieve Tandarts</b><br>Deze praktijk is persoonlijk bezocht en heeft het keurmerk voor mensen die het spannend vinden om naar de tandarts te gaan.</div>':""}
   <div class="sec"><h4>Beoordelingen</h4><div class="big">${zs(p)}<div class="rows">${rows||'<p class="meta" style="margin:0">Nog geen reviews gevonden.</p>'}</div></div>
   <div class="btns" style="margin-top:14px"><a class="btn" href="https://www.zorgscore.nl/tandartsenpraktijk/${esc(p.u)}" target="_blank" rel="noopener">Alle reviews op Zorgscore</a></div></div>
-  ${rich&&(f.oms||f.kw||f.nieuw||f.med)?`<div class="sec"><h4>Even voorstellen</h4>${f.nieuw?'<p class="nieuw">✓ Nieuwe patiënten welkom</p>':""}${f.oms?`<p class="oms">${esc(f.oms)}</p>`:""}${f.kw?`<div class="kws">${f.kw.map(k=>`<span>${esc(k)}</span>`).join("")}</div>`:""}${f.med?`<h4 style="margin-top:16px">Het team</h4><p class="oms">${esc(f.med)}</p>`:""}</div>`
-  :rich?"":`<div class="sec"><h4>Basisvermelding</h4><p style="margin:0;color:var(--mute)">Deze praktijk heeft nog geen eigen profiel. Is dit jouw praktijk? <a href="aanmelden.php">Meld je aan</a> voor een profiel met foto, voorstelling en kernwoorden.</p></div>`}
+  ${rich&&(f.oms||f.kw||f.nieuw||f.med)?`<div class="sec"><h4>${f.oms||f.nieuw||f.med?"Even voorstellen":"Kernwoorden"}</h4>${f.nieuw?'<p class="nieuw">✓ Nieuwe patiënten welkom</p>':""}${f.oms?`<p class="oms">${esc(f.oms)}</p>`:""}${f.kw?`<div class="kws">${f.kw.map(k=>`<span>${esc(k)}</span>`).join("")}</div>`:""}${f.med?`<h4 style="margin-top:16px">Het team</h4><p class="oms">${esc(f.med)}</p>`:""}</div>`
+  :""}
+  ${!(rich&&f.kw)&&p.kw.length?`<div class="sec"><h4>Kernwoorden</h4><div class="kws">${p.kw.map(k=>`<span>${esc(k)}</span>`).join("")}</div></div>`:""}
+  ${rich?"":`<div class="sec"><h4>Basisvermelding</h4><p style="margin:0;color:var(--mute)">Deze praktijk heeft nog geen eigen profiel. Is dit jouw praktijk? <a href="aanmelden.php">Meld je aan</a> voor een profiel met foto, voorstelling en eigen kernwoorden.</p></div>`}
   <div class="btns">${f.tel?`<a class="btn o" href="tel:${esc(f.tel.replace(/[^0-9+]/g,""))}">Bel ${esc(f.tel)}</a>`:""}${p.site?`<a class="btn o" href="${esc(/^https?:/.test(p.site)?p.site:"https:"+p.site)}" target="_blank" rel="noopener">Website</a>`:""}<a class="btn o" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.name+" "+(p.addr||p.town))}" target="_blank" rel="noopener">Route</a></div>
   </div>`;
   $("profiel").classList.add("open");$("profiel").scrollTop=0;
@@ -223,6 +234,7 @@ function route(){const h=location.hash.slice(1);h?profiel(h):$("profiel").classL
 $("list").addEventListener("click",e=>{const c=e.target.closest(".card");if(c)location.hash=c.dataset.id});
 $("back").addEventListener("click",()=>{location.hash="";route()});
 for(const[k,b]of[["lief","fLief"],["ver","fVer"],["s8","f8"]])$(b).addEventListener("click",e=>{st[k]=!st[k];e.currentTarget.setAttribute("aria-pressed",st[k]);shown=30;render()});
+$("kwf").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.k,aan=!kw.has(k);aan?kw.add(k):kw.delete(k);b.setAttribute("aria-pressed",aan);shown=30;render()});
 $("q").addEventListener("input",()=>{locate();shown=30;render()});
 $("naam").addEventListener("input",()=>{shown=30;render()});
 ["straal","sort"].forEach(i=>$(i).addEventListener("change",()=>{shown=30;render()}));
@@ -231,7 +243,10 @@ $("f").addEventListener("submit",e=>{e.preventDefault();locate();render()});
 addEventListener("hashchange",route);
 fetch("data.php").then(r=>r.json()).then(D=>{
   $("stamp").textContent=D.stamp;
-  P=D.p.map((r,i)=>({id:String(r[11]).split("/").pop()||"p"+i,prof:r[13]||null,ab:!!r[14],name:r[0],town:r[1],lat:r[2],lon:r[3],s:r[4],n:r[5],src:r[6],ver:!!r[7],lief:!!r[8],addr:r[9],site:r[10],u:r[11],pl:r[12]}));
+  P=D.p.map((r,i)=>({id:String(r[11]).split("/").pop()||"p"+i,prof:r[13]||null,kw:r[15]||[],ab:!!r[14],name:r[0],town:r[1],lat:r[2],lon:r[3],s:r[4],n:r[5],src:r[6],ver:!!r[7],lief:!!r[8],addr:r[9],site:r[10],u:r[11],pl:r[12]}));
+  // Alleen kernwoorden tonen die bij minstens één praktijk staan, zodat een keuze nooit voor niets is
+  const er=KW.filter(k=>P.some(p=>p.kw.includes(k)));
+  $("kwf").innerHTML="<b>Kernwoorden</b>"+er.map(k=>`<button class="chip" type="button" data-k="${esc(k)}" aria-pressed="false">${esc(k)}</button>`).join("");$("kwf").hidden=!er.length;
   const T={},C={};
   for(const p of P){(T[p.town]??=[]).push(p);const pc=(p.addr.match(/(\d{4})\s?[A-Z]{2}/)||[])[1];if(pc)(C[pc]??=[]).push(p)}
   const mid=a=>[a.reduce((s,p)=>s+p.lat,0)/a.length,a.reduce((s,p)=>s+p.lon,0)/a.length];

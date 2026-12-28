@@ -7,6 +7,7 @@ Publieke site: alle tandartspraktijken in Nederland op afstand, met beoordelinge
 - `www/` gaat 1 op 1 naar de map `www` op de TransIP-hosting (Webhosting Core, PHP 8).
   - `index.html` de zoekpagina. Die laadt `data.php`, dat de gegevens van Zorgscore met de aanpassingen uit de backoffice samenvoegt.
   - `beheer-data/zorgscore.json` en `beheer-data/rapport.json` komen uit de wekelijkse update (niet direct op te vragen).
+  - `beheer-data/kernwoorden.json`: kernwoorden per praktijk (op uuid), overgenomen van deslaaptandartsen.nl en, voor Lieve Tandartsen, van hun specialismes op Zorgscore. De wekelijkse update raakt dit bestand niet. Een keuze in de backoffice gaat voor.
   - `beheer/` de backoffice (PHP 8.1+, MySQL). Eerste keer: `beheer/setup.php` voor wachtwoord en tweestapscode.
   - `aanmelden.php` het aanmeldformulier voor praktijken.
   - `uploads/` foto's van praktijken (staan alleen op de server, niet in git).

@@ -252,21 +252,66 @@ function kernwoorden_van(string $u, ?array $o): array
     return kernwoorden_basis()[$u] ?? [];
 }
 
+// Basisprofielen van de Lieve Tandartsen (profielen.json): foto, voorstelling, telefoon en het adres
+// van de eigen pagina. Wat in de backoffice is ingevuld gaat voor.
+function profielen_basis(): array
+{
+    static $p = null;
+    if ($p === null) {
+        $raw = @file_get_contents(DATA_DIR . '/profielen.json');
+        $p = $raw ? (json_decode($raw, true)['p'] ?? []) : [];
+    }
+    return $p;
+}
+
+// Eén profielveld: de backoffice gaat voor. Leeg ('') in de backoffice betekent: bewust weggehaald.
+function profiel_veld(string $u, ?array $o, string $kolom): ?string
+{
+    if ($o && $o[$kolom] !== null) {
+        return $o[$kolom] === '' ? null : $o[$kolom];
+    }
+    $k = ['foto' => 'foto', 'omschrijving' => 'oms', 'telefoon' => 'tel'][$kolom];
+    return profielen_basis()[$u][$k] ?? null;
+}
+
+// Het profiel zoals de zoekpagina het toont (Lieve Tandartsen en praktijken met abonnement)
+function profiel_van(string $u, ?array $o, array $kw, bool $lief): ?array
+{
+    $b = profielen_basis()[$u] ?? [];
+    $foto = profiel_veld($u, $o, 'foto');
+    $oms = profiel_veld($u, $o, 'omschrijving');
+    // Zonder voorstelling is er geen eigen pagina, behalve bij een vaste pagina of een dubbele vermelding
+    $pagina = $lief && isset($b['slug']) && ($oms !== null || !empty($b['vast']) || !empty($b['dubbel']));
+    $prof = array_filter([
+        'foto' => $foto,
+        'logo' => $foto !== null && $foto === ($b['foto'] ?? null) && !empty($b['logo']) ? 1 : null,
+        'oms' => $oms,
+        'kw' => $kw ?: null,
+        'med' => ($o['medewerkers'] ?? '') ?: null,
+        'tel' => profiel_veld($u, $o, 'telefoon'),
+        'nieuw' => (int)($o['nieuw'] ?? 0) === 1 ? 1 : null,
+        'pag' => $pagina ? '/tandarts/' . $b['slug'] . '/' : null,
+    ], fn($v) => $v !== null);
+    return $prof ?: null;
+}
+
 // Herkenningsteken van de bronbestanden; verandert het, dan wordt data.json opnieuw opgebouwd.
 // Verhoog v als rebuild_public_json andere gegevens gaat schrijven.
 function bron_versie(): string
 {
-    return 'v3-' . @filemtime(DATA_DIR . '/zorgscore.json') . '-' . @filemtime(DATA_DIR . '/kernwoorden.json');
+    return 'v4-' . @filemtime(DATA_DIR . '/zorgscore.json') . '-' . @filemtime(DATA_DIR . '/kernwoorden.json') . '-' . @filemtime(DATA_DIR . '/profielen.json');
 }
 
-// Voor data.php zolang de backoffice nog niet is ingesteld: Zorgscore met alleen de overgenomen kernwoorden.
+// Voor data.php zolang de backoffice nog niet is ingesteld: Zorgscore met de overgenomen kernwoorden en basisprofielen.
 function publiek_zonder_backoffice(): array
 {
     $z = zorgscore();
     foreach ($z['p'] as &$r) {
-        $r[13] = null;
+        $u = uuid_of($r);
+        $kw = kernwoorden_basis()[$u] ?? [];
+        $r[13] = (int)$r[8] === 1 ? profiel_van($u, null, $kw, true) : null;
         $r[14] = 0;
-        $r[15] = kernwoorden_basis()[uuid_of($r)] ?? [];
+        $r[15] = $kw;
     }
     return $z;
 }
@@ -326,19 +371,7 @@ function rebuild_public_json(): int
         }
         $kw = kernwoorden_van($u, $o);
         // 13: profiel, alleen voor Lieve Tandartsen en praktijken met abonnement
-        $prof = null;
-        if ((int)$r[8] === 1 || isset($ab[$u])) {
-            $p = $o ?? [];
-            $prof = array_filter([
-                'foto' => ($p['foto'] ?? '') ?: null,
-                'oms' => ($p['omschrijving'] ?? '') ?: null,
-                'kw' => $kw ?: null,
-                'med' => ($p['medewerkers'] ?? '') ?: null,
-                'tel' => ($p['telefoon'] ?? '') ?: null,
-                'nieuw' => (int)($p['nieuw'] ?? 0) === 1 ? 1 : null,
-            ], fn($v) => $v !== null && $v !== []);
-        }
-        $r[13] = $prof ?: null;
+        $r[13] = (int)$r[8] === 1 || isset($ab[$u]) ? profiel_van($u, $o, $kw, (int)$r[8] === 1) : null;
         $r[14] = isset($ab[$u]) ? 1 : 0;   // uitgelicht
         // 15: kernwoorden om op te filteren
         if ($o && (int)$o['nieuw'] === 1 && !in_array('Nieuwe patiënten welkom', $kw, true)) {

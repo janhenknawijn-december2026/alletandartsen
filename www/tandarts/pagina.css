@@ -1,0 +1,29 @@
+:root{color-scheme:light dark;--bg:light-dark(#f5f7fb,#0e1522);--card:light-dark(#fff,#161f30);--ink:light-dark(#14213a,#e9eef8);--mute:light-dark(#5d6880,#9eabc4);--line:light-dark(#e1e6ef,#263248);--navy:#13315c;--navy2:light-dark(#13315c,#2b4f86);--pink:light-dark(#b8325a,#f08aa6);--pinkbg:light-dark(#fdebf0,#3a1c26)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Nunito,system-ui,sans-serif}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+header{background:var(--navy);color:#fff;padding:18px max(16px,5vw)}
+header a{color:#fff;font-weight:900;font-size:20px;text-decoration:none}
+main{max-width:720px;margin:0 auto;padding:20px 16px 60px}
+nav{font-size:15px;color:var(--mute);margin-bottom:18px}
+nav a{color:inherit}
+h1{font-size:clamp(28px,5.5vw,40px);line-height:1.12;margin:0 0 4px;text-wrap:balance}
+h2{font-size:22px;line-height:1.25;margin:32px 0 8px}
+p{margin:0 0 14px}
+a{color:var(--pink)}
+li{margin-bottom:6px}
+.onder{font-size:19px;color:var(--mute)}
+.foto{display:block;width:100%;height:auto;max-height:480px;object-fit:cover;border-radius:18px;margin:16px 0}
+.foto.logo{width:min(360px,100%);object-fit:contain;background:#fff;padding:12px;border:1px solid var(--line)}
+.score{display:flex;gap:16px;align-items:center;margin:20px 0}
+.score svg{flex:none;width:84px;height:76px}
+.lief{background:var(--pinkbg);border-radius:16px;padding:14px 16px;margin:20px 0}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border-radius:14px;background:var(--navy2);color:#fff;font-weight:800;text-decoration:none}
+.btn.o{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.kws{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0}
+.kws li{margin:0;background:var(--pinkbg);color:var(--pink);border-radius:99px;padding:4px 12px;font-weight:800;font-size:15px}
+.lijst{list-style:none;padding:0}
+.lijst li{border-bottom:1px solid var(--line);padding:10px 0;margin:0}
+.lijst b{display:block;font-size:15px;color:var(--mute)}
+.meta{color:var(--mute);font-size:14px;margin-top:32px}

@@ -211,6 +211,7 @@ function totp_check(string $secret, string $code): bool
 // Rij in zorgscore.json:
 // 0 naam, 1 plaats, 2 lat, 3 lon, 4 score, 5 aantal, 6 bron, 7 geverifieerd, 8 lieve tandarts,
 // 9 adres, 10 website, 11 zorgscore-pad (plaats/naam/uuid), 12 per bron [[bron, cijfer, aantal]]
+//    met een 1 als vierde waarde: Google-cijfer met de hand aangevuld, staat niet op Zorgscore
 function zorgscore(): array
 {
     static $d = null;
@@ -255,7 +256,7 @@ function kernwoorden_van(string $u, ?array $o): array
 // Verhoog v als rebuild_public_json andere gegevens gaat schrijven.
 function bron_versie(): string
 {
-    return 'v2-' . @filemtime(DATA_DIR . '/zorgscore.json') . '-' . @filemtime(DATA_DIR . '/kernwoorden.json');
+    return 'v3-' . @filemtime(DATA_DIR . '/zorgscore.json') . '-' . @filemtime(DATA_DIR . '/kernwoorden.json');
 }
 
 // Voor data.php zolang de backoffice nog niet is ingesteld: Zorgscore met alleen de overgenomen kernwoorden.
@@ -320,7 +321,7 @@ function rebuild_public_json(): int
             if ($o['google_cijfer'] !== null && (float)$r[4] == 0.0) {
                 $g = round((float)$o['google_cijfer'], 1);
                 $n = (int)($o['google_aantal'] ?? 0);
-                $r[4] = $g; $r[5] = $n; $r[6] = 'Google'; $r[12] = [['Google', $g, $n]];
+                $r[4] = $g; $r[5] = $n; $r[6] = 'Google'; $r[12] = [['Google', $g, $n, 1]];
             }
         }
         $kw = kernwoorden_van($u, $o);

@@ -76,6 +76,9 @@ function save_praktijk(string $u, array $row): void
     $old = $old->fetch() ?: [];
 
     $kw = array_values(array_intersect(array_merge(...array_values(KERNWOORDEN)), (array)($_POST['kw'] ?? [])));
+    // Alleen opslaan als het afwijkt van de overgenomen kernwoorden; een lege lijst betekent: bewust geen
+    $basis = kernwoorden_basis()[$u] ?? [];
+    $kwZelfde = !array_diff($kw, $basis) && !array_diff($basis, $kw);
     $site = post_str('website');
     if ($site !== null && !preg_match('~^https?://~i', $site)) {
         $site = 'https://' . $site;
@@ -109,7 +112,7 @@ function save_praktijk(string $u, array $row): void
         'verborgen' => isset($_POST['verborgen']) ? 1 : 0,
         'nieuw' => isset($_POST['nieuw']) ? 1 : 0,
         'omschrijving' => post_str('omschrijving', 1500),
-        'kernwoorden' => $kw ? json_encode($kw, JSON_UNESCAPED_UNICODE) : null,
+        'kernwoorden' => $kwZelfde ? null : json_encode($kw, JSON_UNESCAPED_UNICODE),
         'medewerkers' => post_str('medewerkers', 1000),
         'foto' => $foto,
         'google_cijfer' => $g,
@@ -202,7 +205,7 @@ if ($p === 'praktijk') {
     $o = $ov[$u] ?? null;
     $val = fn(string $k, $fallback = '') => $o && $o[$k] !== null ? $o[$k] : $fallback;
     $lief = $o && $o['lief'] !== null ? (int)$o['lief'] : (int)$r[8];
-    $kw = $o && $o['kernwoorden'] ? json_decode($o['kernwoorden'], true) : [];
+    $kw = kernwoorden_van($u, $o);
     $abs = db()->prepare('SELECT * FROM abonnementen WHERE uuid = ? ORDER BY eind DESC');
     $abs->execute([$u]);
     $abs = $abs->fetchAll();
@@ -227,7 +230,7 @@ if ($p === 'praktijk') {
           <p class="meta">Wat je hier aanpast, blijft staan na de wekelijkse update.</p>
         </div>
         <div class="card"><h2>Profiel</h2>
-          <p class="meta">Zichtbaar op de site bij Lieve Tandartsen en praktijken met een abonnement.</p>
+          <p class="meta">Zichtbaar op de site bij Lieve Tandartsen en praktijken met een abonnement. De kernwoorden zijn bij elke praktijk zichtbaar.</p>
           <div class="photo"><?php if ($val('foto')): ?><img src="../<?= e($val('foto')) ?>" alt="Foto van de praktijk"><?php else: ?>Nog geen foto<?php endif; ?></div>
           <label class="f"><span>Foto of logo (JPG, PNG of WebP)</span><input type="file" name="foto" accept="image/jpeg,image/png,image/webp"></label>
           <?php if ($val('foto')): ?><label class="chk"><input type="checkbox" name="foto_weg" value="1"> Foto verwijderen</label><?php endif; ?>

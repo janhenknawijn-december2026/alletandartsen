@@ -61,7 +61,7 @@ jobs:
           SSH_USER: ${{ secrets.SSH_USER }}
         run: |
           lftp -e "set sftp:connect-program 'ssh -a -x -i ~/.ssh/id_ed25519'; \
-            mirror --reverse --delete --verbose --exclude-glob .git* --exclude-glob data.json --exclude-glob data.json.tmp --exclude-glob "uploads/*.jpg" www www; \
+            mirror --reverse --delete --verbose --exclude-glob .git* --exclude-glob data.json --exclude-glob data.json.tmp --exclude-glob 'uploads/*.jpg' www www; \
             mkdir -f private; \
             mirror --reverse --verbose private-out private; \
             bye" -u "$SSH_USER," "sftp://$SSH_HOST"

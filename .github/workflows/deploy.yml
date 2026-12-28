@@ -20,10 +20,25 @@ jobs:
           python3 -c "import json;d=json.load(open('www/beheer-data/zorgscore.json'));assert len(d['p'])>4000,'te weinig praktijken'"
           for f in $(find www -name '*.php'); do php -l "$f" >/dev/null || exit 1; done
 
+      - name: Zijn de secrets er al?
+        id: s
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+        run: |
+          if [ -n "$SSH_HOST" ] && [ -n "$SSH_USER" ] && [ -n "$SSH_PRIVATE_KEY" ]; then
+            echo "ok=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::SSH_HOST, SSH_USER of SSH_PRIVATE_KEY ontbreekt nog: niet online gezet."
+          fi
+
       - name: Installeer lftp
+        if: steps.s.outputs.ok == '1'
         run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
 
       - name: SSH-sleutel klaarzetten
+        if: steps.s.outputs.ok == '1'
         env:
           SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
           SSH_HOST: ${{ secrets.SSH_HOST }}
@@ -34,6 +49,7 @@ jobs:
           ssh-keyscan -p 22 "$SSH_HOST" >> ~/.ssh/known_hosts
 
       - name: Instellingen voor de backoffice maken
+        if: steps.s.outputs.ok == '1'
         env:
           DB_NAME: ${{ secrets.DB_NAME }}
           DB_USER: ${{ secrets.DB_USER }}
@@ -56,6 +72,7 @@ jobs:
           fi
 
       - name: Bestanden naar TransIP sturen
+        if: steps.s.outputs.ok == '1'
         env:
           SSH_HOST: ${{ secrets.SSH_HOST }}
           SSH_USER: ${{ secrets.SSH_USER }}

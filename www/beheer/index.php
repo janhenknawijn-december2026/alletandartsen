@@ -94,9 +94,15 @@ function save_praktijk(string $u, array $row): void
     }
     $lief = isset($_POST['lief']) ? 1 : 0;
 
+    // Gelijk aan het basisprofiel: niets opslaan. Leeggemaakt terwijl er een basis is: '' (bewust geen).
+    $pb = profielen_basis()[$u] ?? [];
+    $tegenover = fn(?string $v, ?string $b) => $b === null ? $v : ($v === null ? '' : ($v === $b ? null : $v));
+    $oms = post_str('omschrijving', 1500);
+    $oms = $tegenover($oms !== null ? str_replace("\r\n", "\n", $oms) : null, $pb['oms'] ?? null);
+
     $foto = $old['foto'] ?? null;
     if (!empty($_POST['foto_weg'])) {
-        $foto = null;
+        $foto = $tegenover(null, $pb['foto'] ?? null);
     }
     if (!empty($_FILES['foto']['tmp_name']) && is_uploaded_file($_FILES['foto']['tmp_name'])) {
         $foto = store_photo($_FILES['foto']['tmp_name'], $u) ?? $foto;
@@ -106,12 +112,12 @@ function save_praktijk(string $u, array $row): void
         'naam' => ($n = post_str('naam', 200)) !== $row[0] ? $n : null,
         'adres' => ($ad = post_str('adres')) !== ($row[9] ?: null) ? $ad : null,
         'website' => $site !== ($row[10] ?: null) ? $site : null,
-        'telefoon' => post_str('telefoon', 40),
+        'telefoon' => $tegenover(post_str('telefoon', 40), $pb['tel'] ?? null),
         'email' => $email,
         'lief' => $lief === (int)$row[8] ? null : $lief,
         'verborgen' => isset($_POST['verborgen']) ? 1 : 0,
         'nieuw' => isset($_POST['nieuw']) ? 1 : 0,
-        'omschrijving' => post_str('omschrijving', 1500),
+        'omschrijving' => $oms,
         'kernwoorden' => $kwZelfde ? null : json_encode($kw, JSON_UNESCAPED_UNICODE),
         'medewerkers' => post_str('medewerkers', 1000),
         'foto' => $foto,
@@ -206,6 +212,7 @@ if ($p === 'praktijk') {
     $val = fn(string $k, $fallback = '') => $o && $o[$k] !== null ? $o[$k] : $fallback;
     $lief = $o && $o['lief'] !== null ? (int)$o['lief'] : (int)$r[8];
     $kw = kernwoorden_van($u, $o);
+    $foto = profiel_veld($u, $o, 'foto');
     $abs = db()->prepare('SELECT * FROM abonnementen WHERE uuid = ? ORDER BY eind DESC');
     $abs->execute([$u]);
     $abs = $abs->fetchAll();
@@ -224,17 +231,17 @@ if ($p === 'praktijk') {
           <label class="f"><span>Adres</span><input type="text" name="adres" value="<?= e($val('adres', $r[9])) ?>"></label>
           <div class="row2">
             <label class="f"><span>Website</span><input type="url" name="website" value="<?= e($val('website', $r[10] ? (preg_match('~^https?://~', $r[10]) ? $r[10] : 'https://' . $r[10]) : '')) ?>"></label>
-            <label class="f"><span>Telefoon</span><input type="tel" name="telefoon" value="<?= e($val('telefoon')) ?>"></label>
+            <label class="f"><span>Telefoon</span><input type="tel" name="telefoon" value="<?= e(profiel_veld($u, $o, 'telefoon')) ?>"></label>
           </div>
           <label class="f"><span>E-mail van de praktijk (niet op de site)</span><input type="email" name="email" value="<?= e($val('email')) ?>"></label>
           <p class="meta">Wat je hier aanpast, blijft staan na de wekelijkse update.</p>
         </div>
         <div class="card"><h2>Profiel</h2>
           <p class="meta">Zichtbaar op de site bij Lieve Tandartsen en praktijken met een abonnement. De kernwoorden zijn bij elke praktijk zichtbaar.</p>
-          <div class="photo"><?php if ($val('foto')): ?><img src="../<?= e($val('foto')) ?>" alt="Foto van de praktijk"><?php else: ?>Nog geen foto<?php endif; ?></div>
+          <div class="photo"><?php if ($foto): ?><img src="../<?= e($foto) ?>" alt="Foto van de praktijk"><?php else: ?>Nog geen foto<?php endif; ?></div>
           <label class="f"><span>Foto of logo (JPG, PNG of WebP)</span><input type="file" name="foto" accept="image/jpeg,image/png,image/webp"></label>
-          <?php if ($val('foto')): ?><label class="chk"><input type="checkbox" name="foto_weg" value="1"> Foto verwijderen</label><?php endif; ?>
-          <label class="f"><span>Korte voorstelling</span><textarea name="omschrijving" rows="5" maxlength="1500"><?= e($val('omschrijving')) ?></textarea></label>
+          <?php if ($foto): ?><label class="chk"><input type="checkbox" name="foto_weg" value="1"> Foto verwijderen</label><?php endif; ?>
+          <label class="f"><span>Korte voorstelling</span><textarea name="omschrijving" rows="12" maxlength="1500"><?= e(profiel_veld($u, $o, 'omschrijving')) ?></textarea></label>
           <fieldset class="kwset"><legend>Kernwoorden</legend>
             <?php foreach (KERNWOORDEN as $groep => $woorden): ?>
               <div class="kwg"><b><?= e($groep) ?></b>

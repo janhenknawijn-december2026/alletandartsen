@@ -135,7 +135,7 @@ main{padding:14px 16px 40px}
 .empty{padding:30px;text-align:center;color:var(--mute)}
 .src{font-size:13px;color:var(--mute);margin-top:22px}
 .tag.u{background:var(--soft);color:var(--navy2)}
-.photo.img{padding:0;overflow:hidden}.photo.img img{width:100%;height:100%;object-fit:cover}
+.photo.img{padding:0;overflow:hidden}.photo.img img{width:100%;height:100%;object-fit:cover}.photo.logo{background:#fff}.photo.logo img{object-fit:contain;padding:8px}
 .oms{white-space:pre-line;margin:0 0 10px}
 .nieuw{font-weight:800;color:var(--pink);margin:0 0 8px}
 .kws{display:flex;flex-wrap:wrap;gap:6px}.kws span{background:var(--pinkbg);color:var(--pink);border-radius:99px;padding:4px 10px;font-weight:800;font-size:14px}
@@ -146,7 +146,7 @@ main{padding:14px 16px 40px}
   <div class="list" id="list"></div>
   <button class="more" id="more" type="button" hidden>Toon meer</button>
   <p class="src">Beoordelingen via Zorgscore, bijgewerkt op <span id="stamp"></span>. Afstand hemelsbreed.</p>
-  <p class="src">Uitgebreid profiel: <a href="/tandarts/almere/narcose-dental/">tandarts onder narcose in Almere</a></p>
+  <p class="src"><a href="/tandarts/">Alle Lieve Tandartsen per plaats</a> · <a href="/tandarts/almere/narcose-dental/">Tandarts onder narcose in Almere</a></p>
   <p class="src"><a href="over.html">Over alletandartsen.nl</a> · <a href="privacy.html">Privacy</a></p>
 </main>
 
@@ -187,8 +187,6 @@ const km=(a,b,c,d)=>Math.hypot((c-a)*ky,(d-b)*kx);
 let P=[],TOWNS={},PC={},here=null,shown=30;
 const st={lief:false,ver:false,s8:false},kw=new Set();
 const KW=["Angstbehandeling","Narcosebehandeling","Lachgasbehandeling","Orthodontie","Onzichtbare beugels","Implantaten","Snurken en apneu","Nieuwe patiënten welkom","Kindertandarts","Avond- of weekendopening"];
-// Praktijken met een eigen, vindbare pagina
-const PAGINA={"a9fa89ed-08aa-4d29-bb2b-b5c994e4c383":"/tandarts/almere/narcose-dental/"};
 const fmt=n=>String(n).replace(".",",");
 const ini=n=>n.replace(/^(Tandartsen?praktijk|Tandarts|TCN \|)\s*/i,"").split(/\s+/).filter(w=>/^[A-ZÀ-Ý0-9]/.test(w)).slice(0,2).map(w=>w[0]).join("")||n[0];
 const cijfer=s=>+s===10?"10":fmt((+s).toFixed(1));
@@ -230,7 +228,7 @@ function profiel(id){
   const p=P.find(x=>x.id===id);if(!p){$("profiel").classList.remove("open");return}
   const rich=p.lief||p.ab,f=p.prof||{};
   const rows=(p.pl||[]).filter(x=>x[1]).map(([b,s,n])=>`<div class="row"><span>${esc(b)}<br><small class="meta">${esc(n)} reviews</small></span><div class="track"><i style="width:${Math.min(100,(+s)*10)}%"></i></div><b>${esc(fmt(s))}</b></div>`).join("");
-  $("pbody").innerHTML=`<div class="phead"><div class="photo${f.foto?" img":""}">${f.foto?`<img src="${esc(f.foto)}" alt="">`:esc(ini(p.name))}</div><h2>${esc(p.name)}</h2><div class="meta">${esc(p.addr||p.town)}</div></div>
+  $("pbody").innerHTML=`<div class="phead"><div class="photo${f.foto?" img":""}${f.logo?" logo":""}">${f.foto?`<img src="${esc(f.foto)}" alt="">`:esc(ini(p.name))}</div><h2>${esc(p.name)}</h2><div class="meta">${esc(p.addr||p.town)}</div></div>
   <div style="padding:0 16px">
   ${p.lief?'<div class="lief-banner"><b>♥ De Lieve Tandarts</b><br>Deze praktijk is persoonlijk bezocht en heeft het keurmerk voor mensen die het spannend vinden om naar de tandarts te gaan.</div>':""}
   <div class="sec"><h4>Beoordelingen</h4><div class="big">${zs(p)}<div class="rows">${rows||'<p class="meta" style="margin:0">Nog geen reviews gevonden.</p>'}</div></div>
@@ -239,7 +237,7 @@ function profiel(id){
   :""}
   ${!(rich&&f.kw)&&p.kw.length?`<div class="sec"><h4>Kernwoorden</h4><div class="kws">${p.kw.map(k=>`<span>${esc(k)}</span>`).join("")}</div></div>`:""}
   ${rich?"":`<div class="sec"><h4>Basisvermelding</h4><p style="margin:0;color:var(--mute)">Deze praktijk heeft nog geen eigen profiel. Is dit jouw praktijk? <a href="aanmelden.php">Meld je aan</a> voor een profiel met foto, voorstelling en eigen kernwoorden.</p></div>`}
-  <div class="btns">${PAGINA[p.id]?`<a class="btn" href="${PAGINA[p.id]}">Meer over ${esc(p.name)}</a>`:""}${f.tel?`<a class="btn o" href="tel:${esc(f.tel.replace(/[^0-9+]/g,""))}">Bel ${esc(f.tel)}</a>`:""}${p.site?`<a class="btn o" href="${esc(/^https?:/.test(p.site)?p.site:"https:"+p.site)}" target="_blank" rel="noopener">Website</a>`:""}<a class="btn o" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.name+" "+(p.addr||p.town))}" target="_blank" rel="noopener">Route</a></div>
+  <div class="btns">${f.pag?`<a class="btn" href="${esc(f.pag)}">Meer over ${esc(p.name)}</a>`:""}${f.tel?`<a class="btn o" href="tel:${esc(f.tel.replace(/[^0-9+]/g,""))}">Bel ${esc(f.tel)}</a>`:""}${p.site?`<a class="btn o" href="${esc(/^https?:/.test(p.site)?p.site:"https:"+p.site)}" target="_blank" rel="noopener">Website</a>`:""}<a class="btn o" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.name+" "+(p.addr||p.town))}" target="_blank" rel="noopener">Route</a></div>
   </div>`;
   $("profiel").classList.add("open");$("profiel").scrollTop=0;
 }

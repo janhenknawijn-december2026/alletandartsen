@@ -33,3 +33,8 @@ AddType font/woff2 .woff2
 </IfModule>
 
 ErrorDocument 404 /404.html
+
+# Ruwe gegevens en uploads: geen PHP uitvoeren, geen mapoverzicht
+<FilesMatch "^(data\.json|zorgscore\.json|rapport\.json)$">
+  Require all denied
+</FilesMatch>

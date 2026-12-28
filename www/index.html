@@ -87,6 +87,11 @@ main{padding:14px 16px 40px}
 .more{display:block;margin:16px auto 0;height:48px;padding:0 24px;border-radius:24px;border:0;background:var(--navy2);color:#fff;font-weight:800;cursor:pointer}
 .empty{padding:30px;text-align:center;color:var(--mute)}
 .src{font-size:13px;color:var(--mute);margin-top:22px}
+.tag.u{background:var(--soft);color:var(--navy2)}
+.photo.img{padding:0;overflow:hidden}.photo.img img{width:100%;height:100%;object-fit:cover}
+.oms{white-space:pre-line;margin:0 0 10px}
+.nieuw{font-weight:800;color:var(--pink);margin:0 0 8px}
+.kws{display:flex;flex-wrap:wrap;gap:6px}.kws span{background:var(--pinkbg);color:var(--pink);border-radius:99px;padding:4px 10px;font-weight:800;font-size:14px}
 </style>
 <main class="wrap">
   <div class="count" id="count">Praktijken laden…</div>
@@ -150,30 +155,32 @@ function list(){
   if(here)L=L.filter(p=>p.d<=max);
   L=L.filter(p=>(!st.lief||p.lief)&&(!st.ver||p.ver)&&(!st.s8||(p.n>0&&p.s>=8))&&(!nm||p.name.toLowerCase().includes(nm)||p.town.toLowerCase().includes(nm)));
   const by={afstand:here?(a,b)=>a.d-b.d:(a,b)=>b.lief-a.lief||b.n-a.n,score:(a,b)=>b.s-a.s||b.n-a.n,reviews:(a,b)=>b.n-a.n};
-  L.sort((a,b)=>(b.lief-a.lief)*(srt==="afstand"&&here?0:0)||by[srt](a,b));
-  return L;
+  L.sort(by[srt]);
+  // Maximaal drie uitgelichte praktijken (met abonnement) bovenaan, de rest in de gekozen volgorde
+  const top=L.filter(p=>p.ab).slice(0,3);
+  return top.length?[...top.map(p=>({...p,top:1})),...L.filter(p=>!top.includes(p))]:L;
 }
 function render(){
   const L=list();
   $("count").textContent=`${L.length} praktijk${L.length==1?"":"en"}${here?` binnen ${+$("straal").value>100?"heel Nederland":$("straal").value+" km"} van ${here.label}`:" in Nederland"}`;
   $("list").innerHTML=L.length?L.slice(0,shown).map(p=>`<button class="card${p.lief?" lief":""}" data-id="${p.id}" type="button">
    <div><h3>${esc(p.name)}</h3><div class="meta">${esc(p.town)}</div>
-   <div class="tags">${p.lief?'<span class="tag">♥ De Lieve Tandarts</span>':""}${p.ver?'<span class="tag v">✓ Geverifieerd</span>':""}</div></div>
+   <div class="tags">${p.top?'<span class="tag u">Uitgelicht</span>':""}${p.lief?'<span class="tag">♥ De Lieve Tandarts</span>':""}${p.ver?'<span class="tag v">✓ Geverifieerd</span>':""}</div></div>
    ${zs(p,p.d)}</button>`).join(""):'<div class="empty">Geen praktijken gevonden. Kies een grotere straal of zet een filter uit.</div>';
   $("more").hidden=L.length<=shown;
 }
 function profiel(id){
   const p=P.find(x=>x.id===id);if(!p){$("profiel").classList.remove("open");return}
-  const rich=p.lief||p.ver,max={Google:5,Facebook:5};
+  const rich=p.lief||p.ab,f=p.prof||{};
   const rows=(p.pl||[]).filter(x=>x[1]).map(([b,s,n])=>`<div class="row"><span>${esc(b)}<br><small class="meta">${esc(n)} reviews</small></span><div class="track"><i style="width:${Math.min(100,(+s)*10)}%"></i></div><b>${esc(fmt(s))}</b></div>`).join("");
-  $("pbody").innerHTML=`<div class="phead"><div class="photo">${esc(ini(p.name))}</div><h2>${esc(p.name)}</h2><div class="meta">${esc(p.addr||p.town)}</div></div>
+  $("pbody").innerHTML=`<div class="phead"><div class="photo${f.foto?" img":""}">${f.foto?`<img src="${esc(f.foto)}" alt="">`:esc(ini(p.name))}</div><h2>${esc(p.name)}</h2><div class="meta">${esc(p.addr||p.town)}</div></div>
   <div style="padding:0 16px">
   ${p.lief?'<div class="lief-banner"><b>♥ De Lieve Tandarts</b><br>Deze praktijk is persoonlijk bezocht en heeft het keurmerk voor mensen die het spannend vinden om naar de tandarts te gaan.</div>':""}
-  <div class="sec"><h4>Zorgscore</h4><div class="big">${zs(p)}<div class="rows">${rows||'<p class="meta" style="margin:0">Nog geen reviews gevonden.</p>'}</div></div>
+  <div class="sec"><h4>Beoordelingen</h4><div class="big">${zs(p)}<div class="rows">${rows||'<p class="meta" style="margin:0">Nog geen reviews gevonden.</p>'}</div></div>
   <div class="btns" style="margin-top:14px"><a class="btn" href="https://www.zorgscore.nl/tandartsenpraktijk/${esc(p.u)}" target="_blank" rel="noopener">Alle reviews op Zorgscore</a></div></div>
-  ${rich?`<div class="sec"><h4>Even voorstellen</h4><div class="ph">Hier komt de foto en een korte voorstelling van de praktijk, met een paar kernwoorden zoals "angstpatiënten welkom" of "nieuwe patiënten welkom".</div></div>`
-  :`<div class="sec"><h4>Basisvermelding</h4><p style="margin:0;color:var(--mute)">Deze praktijk heeft nog geen eigen profiel. Met een abonnement komt hier een foto, een voorstelling en kernwoorden.</p></div>`}
-  <div class="btns">${p.site?`<a class="btn o" href="${esc(/^https?:/.test(p.site)?p.site:"https:"+p.site)}" target="_blank" rel="noopener">Website</a>`:""}<a class="btn o" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.name+" "+(p.addr||p.town))}" target="_blank" rel="noopener">Route</a></div>
+  ${rich&&(f.oms||f.kw||f.nieuw||f.med)?`<div class="sec"><h4>Even voorstellen</h4>${f.nieuw?'<p class="nieuw">✓ Nieuwe patiënten welkom</p>':""}${f.oms?`<p class="oms">${esc(f.oms)}</p>`:""}${f.kw?`<div class="kws">${f.kw.map(k=>`<span>${esc(k)}</span>`).join("")}</div>`:""}${f.med?`<h4 style="margin-top:16px">Het team</h4><p class="oms">${esc(f.med)}</p>`:""}</div>`
+  :rich?"":`<div class="sec"><h4>Basisvermelding</h4><p style="margin:0;color:var(--mute)">Deze praktijk heeft nog geen eigen profiel. Is dit jouw praktijk? <a href="aanmelden.php">Meld je aan</a> voor een profiel met foto, voorstelling en kernwoorden.</p></div>`}
+  <div class="btns">${f.tel?`<a class="btn o" href="tel:${esc(f.tel.replace(/[^0-9+]/g,""))}">Bel ${esc(f.tel)}</a>`:""}${p.site?`<a class="btn o" href="${esc(/^https?:/.test(p.site)?p.site:"https:"+p.site)}" target="_blank" rel="noopener">Website</a>`:""}<a class="btn o" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.name+" "+(p.addr||p.town))}" target="_blank" rel="noopener">Route</a></div>
   </div>`;
   $("profiel").classList.add("open");$("profiel").scrollTop=0;
 }
@@ -187,9 +194,9 @@ $("naam").addEventListener("input",()=>{shown=30;render()});
 $("more").addEventListener("click",()=>{shown+=30;render()});
 $("f").addEventListener("submit",e=>{e.preventDefault();locate();render()});
 addEventListener("hashchange",route);
-fetch("data.json").then(r=>r.json()).then(D=>{
+fetch("data.php").then(r=>r.json()).then(D=>{
   $("stamp").textContent=D.stamp;
-  P=D.p.map((r,i)=>({id:"p"+i,name:r[0],town:r[1],lat:r[2],lon:r[3],s:r[4],n:r[5],src:r[6],ver:!!r[7],lief:!!r[8],addr:r[9],site:r[10],u:r[11],pl:r[12]}));
+  P=D.p.map((r,i)=>({id:String(r[11]).split("/").pop()||"p"+i,prof:r[13]||null,ab:!!r[14],name:r[0],town:r[1],lat:r[2],lon:r[3],s:r[4],n:r[5],src:r[6],ver:!!r[7],lief:!!r[8],addr:r[9],site:r[10],u:r[11],pl:r[12]}));
   const T={},C={};
   for(const p of P){(T[p.town]??=[]).push(p);const pc=(p.addr.match(/(\d{4})\s?[A-Z]{2}/)||[])[1];if(pc)(C[pc]??=[]).push(p)}
   const mid=a=>[a.reduce((s,p)=>s+p.lat,0)/a.length,a.reduce((s,p)=>s+p.lon,0)/a.length];

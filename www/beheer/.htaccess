@@ -1,0 +1,5 @@
+# Alleen deze pagina's zijn direct te openen
+<FilesMatch "^(lib|schema|layout)\.php$">
+  Require all denied
+</FilesMatch>
+Header always set X-Robots-Tag "noindex, nofollow"

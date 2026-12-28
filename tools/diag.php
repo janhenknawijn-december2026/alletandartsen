@@ -9,13 +9,6 @@ foreach (['www', 'private', 'private/config.php', 'www/beheer/lib.php'] as $p) {
 try {
     $c = require 'private/config.php';
     echo "dsn=", preg_replace('/dbname=[^;]+/', 'dbname=…', $c['dsn']), "\n";
-    echo "socket=", ini_get('pdo_mysql.default_socket'), " / ", ini_get('mysqli.default_socket'), "\n";
-    foreach (['127.0.0.1', 'allez4.mysql.transip.me', 'mysql.transip.me', 'db.transip.me'] as $h) {
-        try {
-            new PDO(str_replace('host=localhost', "host=$h", $c['dsn']), $c['db_user'], $c['db_pass'], [PDO::ATTR_TIMEOUT => 5]);
-            echo "host $h: werkt\n";
-        } catch (Throwable $e) { echo "host $h: ", $e->getMessage(), "\n"; }
-    }
     $pdo = new PDO($c['dsn'], $c['db_user'], $c['db_pass'], [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
     echo "database: verbonden, versie ", $pdo->query('SELECT VERSION()')->fetchColumn(), "\n";
     require 'www/beheer/lib.php';

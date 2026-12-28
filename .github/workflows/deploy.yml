@@ -82,3 +82,10 @@ jobs:
             mkdir -f private; \
             mirror --reverse --verbose private-out private; \
             bye" -u "$SSH_USER," "sftp://$SSH_HOST"
+
+      - name: Controle op de server
+        if: steps.s.outputs.ok == '1'
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+        run: ssh -i ~/.ssh/id_ed25519 "$SSH_USER@$SSH_HOST" php < tools/diag.php

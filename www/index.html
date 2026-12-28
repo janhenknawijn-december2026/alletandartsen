@@ -10,7 +10,7 @@
 <link rel="canonical" href="https://alletandartsen.nl/">
 <link href="fonts/nunito.css" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f5f7fb,#0e1522);--card:light-dark(#fff,#161f30);--ink:light-dark(#14213a,#e9eef8);--mute:light-dark(#5d6880,#9eabc4);--line:light-dark(#e1e6ef,#263248);--navy:#13315c;--navy2:light-dark(#13315c,#2b4f86);--pink:#e2557a;--pinkbg:light-dark(#fdebf0,#3a1c26);--zs:#1ee3a4;--blue:#2350e6;--soft:light-dark(#e8eefb,#1c2a44)}
+:root{color-scheme:light dark;--bg:light-dark(#f5f7fb,#0e1522);--card:light-dark(#fff,#161f30);--ink:light-dark(#14213a,#e9eef8);--mute:light-dark(#5d6880,#9eabc4);--line:light-dark(#e1e6ef,#263248);--navy:#13315c;--navy2:light-dark(#13315c,#2b4f86);--pink:#e2557a;--pinkbg:light-dark(#fdebf0,#3a1c26);--zs:#1ee3a4;--hart:#5eec9c;--blue:#2350e6;--soft:light-dark(#e8eefb,#1c2a44)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
@@ -110,7 +110,12 @@ main{padding:14px 16px 40px}
 .verder{margin:0 0 12px;color:var(--mute)}
 .count{font-weight:800;margin:2px 0 12px}
 .list{display:grid;gap:10px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;cursor:pointer;text-align:left;color:inherit;width:100%}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;cursor:pointer;text-align:left;color:inherit;width:100%;position:relative}
+/* De hele kaart opent het profiel; de link naar zorgscore.nl ligt erbovenop */
+.card h3 a{text-decoration:none}
+.card h3 a::after{content:"";position:absolute;inset:0;border-radius:17px}
+.card h3 a:focus-visible{outline:0}
+.card h3 a:focus-visible::after{outline:3px solid var(--pink);outline-offset:2px}
 .card:hover{border-color:var(--navy2)}
 .card.lief{border:2px solid var(--pink);background:linear-gradient(var(--pinkbg),var(--card) 60%)}
 .card h3{margin:0;font-size:17px;line-height:1.25}
@@ -118,11 +123,13 @@ main{padding:14px 16px 40px}
 .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .tag{font-size:12.5px;font-weight:800;border-radius:8px;padding:2px 8px;background:var(--pink);color:#fff}
 .tag.v{background:var(--soft);color:light-dark(#2350e6,#9fb6ff)}
-.zsw{display:grid;justify-items:center;width:80px;text-align:center}
-.zsw svg{width:54px;height:50px;display:block}
-.zsw b{font-size:11.5px;line-height:1.2}
-.zsw small{font-size:10.5px;color:var(--mute);line-height:1.2}
-.km{font-weight:900;font-size:13px;margin-top:3px}
+.zsw{display:grid;justify-items:center;width:92px;text-align:center}
+.zsw svg{width:84px;height:76px;display:block;overflow:visible;filter:drop-shadow(0 1px 5px rgba(70,100,140,.4))}
+.zsw b{font-size:13px;line-height:1.2;margin-top:5px}
+.zsw small,.zsw .bron{font-size:12.5px;color:var(--mute);line-height:1.2}
+.zsw .bron{position:relative;z-index:1;padding:4px 8px;text-decoration:underline;text-underline-offset:2px}
+.zsw .bron:hover{color:var(--ink)}
+.km{font-weight:900;font-size:14px;margin-top:1px}
 .more{display:block;margin:16px auto 0;height:48px;padding:0 24px;border-radius:24px;border:0;background:var(--navy2);color:#fff;font-weight:800;cursor:pointer}
 .more[hidden]{display:none}
 .empty{padding:30px;text-align:center;color:var(--mute)}
@@ -153,7 +160,7 @@ main{padding:14px 16px 40px}
 .sec{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0}
 .sec h4{margin:0 0 10px;font-size:16px}
 .big{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-.big .zsw{width:120px}.big .zsw svg{width:96px;height:88px}.big .zsw b{font-size:14px}
+.big .zsw{width:144px}.big .zsw svg{width:132px;height:120px}.big .zsw b{font-size:16px;margin-top:8px}.big .zsw .bron,.big .zsw small{font-size:15px}
 .rows{flex:1 1 220px;display:grid;gap:8px}
 .row{display:grid;grid-template-columns:6.5em minmax(0,1fr) 2.6em;gap:10px;align-items:center;font-size:15px}
 .track{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
@@ -181,9 +188,12 @@ const st={lief:false,ver:false,s8:false},kw=new Set();
 const KW=["Angstbehandeling","Narcosebehandeling","Lachgasbehandeling","Orthodontie","Onzichtbare beugels","Implantaten","Snurken en apneu","Nieuwe patiënten welkom","Kindertandarts","Avond- of weekendopening"];
 const fmt=n=>String(n).replace(".",",");
 const ini=n=>n.replace(/^(Tandartsen?praktijk|Tandarts|TCN \|)\s*/i,"").split(/\s+/).filter(w=>/^[A-ZÀ-Ý0-9]/.test(w)).slice(0,2).map(w=>w[0]).join("")||n[0];
+const cijfer=s=>+s===10?"10":fmt((+s).toFixed(1));
 function zs(p,d){
-  const has=p.n>0,s=has?fmt(p.s):"–";
-  return`<span class="zsw" aria-label="Zorgscore ${has?s:"nog geen score"}"><svg viewBox="0 0 100 92" aria-hidden="true"><path d="M50 90C22 68 3 52 3 30 3 14 15 3 29 3c9 0 16 5 21 12C55 8 62 3 71 3c14 0 26 11 26 27 0 22-19 38-47 60z" fill="${has?"var(--zs)":"#c9d3d6"}" stroke="#fff" stroke-width="4"/><text x="50" y="${s.length>2?50:52}" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="${s.length>2?28:32}" fill="#fff">${s}</text></svg><b>${has?`${p.n} review${p.n==1?"":"s"}`:"nog geen reviews"}</b><small>${has?"op "+esc(p.src):"op Zorgscore"}</small>${d!=null?`<span class="km">${d<10?fmt(d.toFixed(1)):Math.round(d)} km</span>`:""}</span>`}
+  const has=p.n>0,s=has?cijfer(p.s):"–";
+  // Met de hand aangevulde Google-cijfers staan niet op Zorgscore: daar blijft Google de bron
+  const bron=p.hand?"<small>op Google</small>":`<a class="bron" href="https://www.zorgscore.nl/tandartsenpraktijk/${esc(p.u)}" target="_blank" rel="noopener" aria-label="${esc(p.name)} op zorgscore.nl">zorgscore.nl</a>`;
+  return`<span class="zsw"><svg viewBox="0 0 100 91" role="img" aria-label="${has?"Score "+s:"Nog geen score"}"><path d="M50 86.5C28 75 5 56 5 31 5 15 15 5 28.5 5 38 5 45.5 10 50 18.5 54.5 10 62 5 71.5 5 85 5 95 15 95 31 95 56 72 75 50 86.5Z" fill="${has?"var(--hart)":"#c9d3d6"}" stroke="#fff" stroke-width="9" stroke-linejoin="miter" paint-order="stroke"/><text x="50" y="55" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="32" fill="#fff">${s}</text></svg><b>${has?`${p.n} review${p.n==1?"":"s"}`:"nog geen reviews"}</b>${bron}${d!=null?`<span class="km">${d<10?fmt(d.toFixed(1)):Math.round(d)} km</span>`:""}</span>`}
 function locate(){
   const v=$("q").value.trim(),pc=v.match(/^(\d{4})/);let hit=null,label="";
   if(pc&&PC[pc[1]]){hit=PC[pc[1]];label="postcode "+pc[1]}
@@ -207,10 +217,10 @@ function render(){
   // Niets binnen de straal? Toon dan de vijf dichtstbijzijnde praktijken die wel passen
   const ver=!L.length&&here?list(true).sort((a,b)=>a.d-b.d).slice(0,5):[];
   $("count").textContent=`${L.length} praktijk${L.length==1?"":"en"}${here?` binnen ${+$("straal").value>100?"heel Nederland":$("straal").value+" km"} van ${here.label}`:" in Nederland"}`;
-  $("list").innerHTML=(ver.length?`<p class="verder">${ver.length==1?"Dit is de dichtstbijzijnde praktijk die wel past":"Dit zijn de dichtstbijzijnde praktijken die wel passen"}:</p>`:"")+(L.length||ver.length?(ver.length?ver:L.slice(0,shown)).map(p=>`<button class="card${p.lief?" lief":""}" data-id="${p.id}" type="button">
-   <div><h3>${esc(p.name)}</h3><div class="meta">${esc(p.town)}</div>
+  $("list").innerHTML=(ver.length?`<p class="verder">${ver.length==1?"Dit is de dichtstbijzijnde praktijk die wel past":"Dit zijn de dichtstbijzijnde praktijken die wel passen"}:</p>`:"")+(L.length||ver.length?(ver.length?ver:L.slice(0,shown)).map(p=>`<div class="card${p.lief?" lief":""}">
+   <div><h3><a href="#${esc(p.id)}">${esc(p.name)}</a></h3><div class="meta">${esc(p.town)}</div>
    <div class="tags">${p.top?'<span class="tag u">Uitgelicht</span>':""}${p.lief?'<span class="tag">♥ De Lieve Tandarts</span>':""}${p.ver?'<span class="tag v">✓ Geverifieerd</span>':""}${p.kw.filter(k=>kw.has(k)).map(k=>`<span class="tag k">${esc(k)}</span>`).join("")}</div></div>
-   ${zs(p,p.d)}</button>`).join(""):'<div class="empty">Geen praktijken gevonden. Kies een grotere straal of zet een filter uit.</div>');
+   ${zs(p,p.d)}</div>`).join(""):'<div class="empty">Geen praktijken gevonden. Kies een grotere straal of zet een filter uit.</div>');
   $("more").hidden=L.length<=shown;
 }
 function profiel(id){
@@ -231,7 +241,6 @@ function profiel(id){
   $("profiel").classList.add("open");$("profiel").scrollTop=0;
 }
 function route(){const h=location.hash.slice(1);h?profiel(h):$("profiel").classList.remove("open")}
-$("list").addEventListener("click",e=>{const c=e.target.closest(".card");if(c)location.hash=c.dataset.id});
 $("back").addEventListener("click",()=>{location.hash="";route()});
 for(const[k,b]of[["lief","fLief"],["ver","fVer"],["s8","f8"]])$(b).addEventListener("click",e=>{st[k]=!st[k];e.currentTarget.setAttribute("aria-pressed",st[k]);shown=30;render()});
 $("kwf").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.k,aan=!kw.has(k);aan?kw.add(k):kw.delete(k);b.setAttribute("aria-pressed",aan);shown=30;render()});
@@ -243,7 +252,7 @@ $("f").addEventListener("submit",e=>{e.preventDefault();locate();render()});
 addEventListener("hashchange",route);
 fetch("data.php").then(r=>r.json()).then(D=>{
   $("stamp").textContent=D.stamp;
-  P=D.p.map((r,i)=>({id:String(r[11]).split("/").pop()||"p"+i,prof:r[13]||null,kw:r[15]||[],ab:!!r[14],name:r[0],town:r[1],lat:r[2],lon:r[3],s:r[4],n:r[5],src:r[6],ver:!!r[7],lief:!!r[8],addr:r[9],site:r[10],u:r[11],pl:r[12]}));
+  P=D.p.map((r,i)=>({id:String(r[11]).split("/").pop()||"p"+i,prof:r[13]||null,kw:r[15]||[],ab:!!r[14],name:r[0],town:r[1],lat:r[2],lon:r[3],s:r[4],n:r[5],src:r[6],ver:!!r[7],lief:!!r[8],addr:r[9],site:r[10],u:r[11],pl:r[12],hand:!!r[12]?.[0]?.[3]}));
   // Alleen kernwoorden tonen die bij minstens één praktijk staan, zodat een keuze nooit voor niets is
   const er=KW.filter(k=>P.some(p=>p.kw.includes(k)));
   $("kwf").innerHTML="<b>Kernwoorden</b>"+er.map(k=>`<button class="chip" type="button" data-k="${esc(k)}" aria-pressed="false">${esc(k)}</button>`).join("");$("kwf").hidden=!er.length;

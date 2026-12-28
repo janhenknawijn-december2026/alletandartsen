@@ -38,7 +38,7 @@ pagina_kop($titel, $oms, $url, $foto, $schema);
 <h1><?= e($p['naam']) ?></h1>
 <p class="onder">Tandarts in <?= e($p['plaats']) ?></p>
 <?php if ($p['foto']): ?>
-<img class="foto<?= $p['logo'] ? ' logo' : '' ?>" src="/<?= e($p['foto']) ?>" alt="<?= e($p['alt']) ?>"<?= $p['maat'] ? ' width="' . $p['maat'][0] . '" height="' . $p['maat'][1] . '"' : '' ?>>
+<img class="foto<?= $p['logo'] ? ' logo' : (!$p['maat'] || $p['maat'][0] * 2 < $p['maat'][1] * 3 ? ' liggend' : '') ?>" src="/<?= e($p['foto']) ?>" alt="<?= e($p['alt']) ?>"<?= $p['maat'] ? ' width="' . $p['maat'][0] . '" height="' . $p['maat'][1] . '"' : '' ?>>
 <?php endif ?>
 <?php if ($p['cijfer'] !== null): ?>
 <div class="score"><svg viewBox="0 0 100 91" role="img" aria-label="Score <?= e($p['cijfer']) ?>"><path d="M50 86.5C28 75 5 56 5 31 5 15 15 5 28.5 5 38 5 45.5 10 50 18.5 54.5 10 62 5 71.5 5 85 5 95 15 95 31 95 56 72 75 50 86.5Z" fill="#5eec9c"/><text x="50" y="55" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="32" fill="#14213a"><?= e($p['cijfer']) ?></text></svg><div><b><?= $p['aantal'] ?> review<?= $p['aantal'] === 1 ? '' : 's' ?> op <?= e($p['bron']) ?></b><br><a href="https://www.zorgscore.nl/tandartsenpraktijk/<?= e($p['zorgscore']) ?>" target="_blank" rel="noopener">Bekijk de beoordelingen op zorgscore.nl</a></div></div>

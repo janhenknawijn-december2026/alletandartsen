@@ -9,7 +9,7 @@ Publieke site: alle tandartspraktijken in Nederland op afstand, met beoordelinge
   - `beheer-data/zorgscore.json` en `beheer-data/rapport.json` komen uit de wekelijkse update (niet direct op te vragen).
   - `beheer-data/kernwoorden.json`: kernwoorden per praktijk (op uuid), overgenomen van deslaaptandartsen.nl en, voor Lieve Tandartsen, van hun specialismes op Zorgscore. De wekelijkse update raakt dit bestand niet. Een keuze in de backoffice gaat voor.
   - `beheer-data/profielen.json`: foto, voorstelling, telefoon en paginanaam per Lieve Tandarts (op uuid). De wekelijkse update raakt dit bestand niet; een keuze in de backoffice gaat voor.
-  - `tandarts/`: eigen, vindbare pagina per Lieve Tandarts (`pagina.php`) en het overzicht (`index.php`). `sitemap.php` levert `sitemap.xml`. De foto's staan in `media/praktijken/`.
+  - `tandarts/`: eigen, vindbare pagina per Lieve Tandarts (`pagina.php`) en het overzicht (`index.php`). `plaats.php` maakt een pagina per plaats (`/tandarts/<plaats>/`) en `plaatsen.php` het overzicht (`/tandarts/plaatsen/`), rechtstreeks uit de gegevens van de zoekpagina; na de wekelijkse update kloppen ze vanzelf. Namen als Den Haag en Den Bosch staan in `plaatsen-gedeeld.php`. `sitemap.php` levert `sitemap.xml`. De foto's staan in `media/praktijken/`.
   - `beheer/` de backoffice (PHP 8.1+, MySQL). Eerste keer: `beheer/setup.php` voor wachtwoord en tweestapscode.
   - `aanmelden.php` het aanmeldformulier voor praktijken.
   - `uploads/` foto's van praktijken (staan alleen op de server, niet in git).

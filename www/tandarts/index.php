@@ -13,7 +13,7 @@ pagina_kop('Lieve Tandartsen in Nederland, per plaats | alletandartsen.nl', 'Ban
 <li><b><?= e($p['plaats']) ?></b> <a href="/tandarts/<?= e($p['slug']) ?>/"><?= e($p['naam']) ?></a></li>
 <?php endforeach ?>
 </ul>
-<p><a href="/">Zoek tussen alle tandartsen in Nederland</a></p>
+<p><a href="/">Zoek tussen alle tandartsen in Nederland</a> of bekijk <a href="/tandarts/plaatsen/">alle tandartsen per plaats</a>.</p>
 </main>
 </body>
 </html>

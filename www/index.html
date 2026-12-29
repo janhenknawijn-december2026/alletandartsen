@@ -165,11 +165,6 @@ main{padding:14px 16px 40px}
 .sec h4{margin:0 0 10px;font-size:16px}
 .big{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .big .zsw{width:144px}.big .zsw svg{width:132px;height:120px}.big .zsw b{font-size:16px;margin-top:8px}.big .zsw .bron,.big .zsw small{font-size:15px}
-.rows{flex:1 1 220px;display:grid;gap:8px}
-.row{display:grid;grid-template-columns:6.5em minmax(0,1fr) 2.6em;gap:10px;align-items:center;font-size:15px}
-.track{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
-.track i{display:block;height:100%;background:var(--zs)}
-.row b{text-align:right}
 .btns{display:flex;gap:8px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border-radius:14px;background:var(--navy2);color:#fff;font-weight:800;text-decoration:none}
 .btn.o{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
@@ -193,10 +188,10 @@ const KW=["Angstbehandeling","Narcosebehandeling","Lachgasbehandeling","Orthodon
 const fmt=n=>String(n).replace(".",",");
 const ini=n=>n.replace(/^(Tandartsen?praktijk|Tandarts|TCN \|)\s*/i,"").split(/\s+/).filter(w=>/^[A-ZÀ-Ý0-9]/.test(w)).slice(0,2).map(w=>w[0]).join("")||n[0];
 const cijfer=s=>+s===10?"10":fmt((+s).toFixed(1));
-function zs(p,d){
+function zs(p,d,kaal){
   const has=p.n>0,s=has?cijfer(p.s):"–";
   // Met de hand aangevulde Google-cijfers staan niet op Zorgscore: daar blijft Google de bron
-  const bron=p.hand?"<small>op Google</small>":`<a class="bron" href="https://www.zorgscore.nl/tandartsenpraktijk/${esc(p.u)}" target="_blank" rel="noopener" aria-label="${esc(p.name)} op zorgscore.nl">zorgscore.nl</a>`;
+  const bron=p.hand?(kaal?"":"<small>op Google</small>"):`<a class="bron" href="https://www.zorgscore.nl/tandartsenpraktijk/${esc(p.u)}" target="_blank" rel="noopener" aria-label="${esc(p.name)} op zorgscore.nl">zorgscore.nl</a>`;
   return`<span class="zsw"><svg viewBox="0 0 100 91" role="img" aria-label="${has?"Score "+s:"Nog geen score"}"><path d="M50 86.5C28 75 5 56 5 31 5 15 15 5 28.5 5 38 5 45.5 10 50 18.5 54.5 10 62 5 71.5 5 85 5 95 15 95 31 95 56 72 75 50 86.5Z" fill="${has?"var(--hart)":"#c9d3d6"}" stroke="#fff" stroke-width="9" stroke-linejoin="miter" paint-order="stroke"/><text x="50" y="55" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="32" fill="#fff">${s}</text></svg><b>${has?`${p.n} review${p.n==1?"":"s"}`:"nog geen reviews"}</b>${bron}${d!=null?`<span class="km">${d<10?fmt(d.toFixed(1)):Math.round(d)} km</span>`:""}</span>`}
 function locate(){
   const v=$("q").value.trim(),pc=v.match(/^(\d{4})/);let hit=null,label="";
@@ -230,12 +225,11 @@ function render(){
 function profiel(id){
   const p=P.find(x=>x.id===id);if(!p){$("profiel").classList.remove("open");return}
   const rich=p.lief||p.ab,f=p.prof||{};
-  const rows=(p.pl||[]).filter(x=>x[1]).map(([b,s,n])=>`<div class="row"><span>${esc(b)}<br><small class="meta">${esc(n)} reviews</small></span><div class="track"><i style="width:${Math.min(100,(+s)*10)}%"></i></div><b>${esc(fmt(s))}</b></div>`).join("");
   $("pbody").innerHTML=`<div class="phead"><div class="photo${f.foto?" img":""}${f.logo?" logo":""}">${f.foto?`<img src="${esc(f.foto)}" alt="">`:esc(ini(p.name))}</div><h2>${esc(p.name)}</h2><div class="meta">${esc(p.addr||p.town)}</div></div>
   <div style="padding:0 16px">
   ${p.lief?'<div class="lief-banner"><b>♥ De Lieve Tandarts</b><br>Deze praktijk is persoonlijk bezocht en heeft het keurmerk voor mensen die het spannend vinden om naar de tandarts te gaan.</div>':""}
-  <div class="sec"><h4>Beoordelingen</h4><div class="big">${zs(p)}<div class="rows">${rows||'<p class="meta" style="margin:0">Nog geen reviews gevonden.</p>'}</div></div>
-  <div class="btns" style="margin-top:14px"><a class="btn" href="https://www.zorgscore.nl/tandartsenpraktijk/${esc(p.u)}" target="_blank" rel="noopener">Alle reviews op Zorgscore</a></div></div>
+  <div class="sec"><h4>Beoordelingen</h4><div class="big">${zs(p,null,1)}</div>
+  ${p.hand?"":`<div class="btns" style="margin-top:14px"><a class="btn" href="https://www.zorgscore.nl/tandartsenpraktijk/${esc(p.u)}" target="_blank" rel="noopener">Alle reviews op Zorgscore</a></div>`}</div>
   ${rich&&(f.oms||f.kw||f.nieuw||f.med)?`<div class="sec"><h4>${f.oms||f.nieuw||f.med?"Even voorstellen":"Kenmerken"}</h4>${f.nieuw?'<p class="nieuw">✓ Nieuwe patiënten welkom</p>':""}${f.oms?`<p class="oms">${esc(f.oms)}</p>`:""}${f.kw?`<div class="kws">${f.kw.map(k=>`<span>${esc(k)}</span>`).join("")}</div>`:""}${f.med?`<h4 style="margin-top:16px">Het team</h4><p class="oms">${esc(f.med)}</p>`:""}</div>`
   :""}
   ${!(rich&&f.kw)&&p.kw.length?`<div class="sec"><h4>Kenmerken</h4><div class="kws">${p.kw.map(k=>`<span>${esc(k)}</span>`).join("")}</div></div>`:""}

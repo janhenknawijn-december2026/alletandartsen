@@ -86,7 +86,12 @@ pagina_kop($titel, $oms, $url, $foto, $schema, $p['rijk']);
 <img class="foto<?= !empty($p['prof']['logo']) ? ' logo' : ' liggend' ?>" src="/<?= e($p['prof']['foto']) ?>" alt="Foto van <?= e($naam) ?>">
 <?php endif ?>
 <?php if ($p['score'] !== null): ?>
-<div class="score"><svg viewBox="0 0 100 91" role="img" aria-label="Score <?= e($cijfer($p['score'])) ?>"><path d="M50 86.5C28 75 5 56 5 31 5 15 15 5 28.5 5 38 5 45.5 10 50 18.5 54.5 10 62 5 71.5 5 85 5 95 15 95 31 95 56 72 75 50 86.5Z" fill="#5eec9c"/><text x="50" y="55" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="32" fill="#14213a"><?= e($cijfer($p['score'])) ?></text></svg><div><b><?= $reviews($p['aantal']) ?> op <?= e($p['bron']) ?></b><?php if (!$p['hand']): ?><br><a href="https://www.zorgscore.nl/tandartsenpraktijk/<?= e($p['zorgscore']) ?>" target="_blank" rel="noopener">Bekijk de beoordelingen op zorgscore.nl</a><?php endif ?></div></div>
+<div class="score"><svg viewBox="0 0 100 91" role="img" aria-label="Score <?= e($cijfer($p['score'])) ?>"><path d="M50 86.5C28 75 5 56 5 31 5 15 15 5 28.5 5 38 5 45.5 10 50 18.5 54.5 10 62 5 71.5 5 85 5 95 15 95 31 95 56 72 75 50 86.5Z" fill="#5eec9c"/><text x="50" y="55" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="32" fill="#14213a"><?= e($cijfer($p['score'])) ?></text></svg><div><b><?= $reviews($p['aantal']) ?></b><?php if (!$p['hand']): ?><br><a href="https://www.zorgscore.nl/tandartsenpraktijk/<?= e($p['zorgscore']) ?>" target="_blank" rel="noopener">Bekijk de beoordelingen op zorgscore.nl</a><?php endif ?></div></div>
+<?php if ($gemiddeld !== null): ?>
+<p>Ter vergelijking: de <?= count($scores) ?> praktijken met reviews in <?= e($plaats) ?> krijgen gemiddeld een <?= e($cijfer($gemiddeld)) ?>.</p>
+<?php endif ?>
+<?php else: ?>
+<p>Er zijn nog geen reviews van deze praktijk gevonden.</p>
 <?php endif ?>
 <?php if (!empty($p['prof']['oms'])): ?>
 <?php foreach (preg_split('/\R{2,}/', trim($p['prof']['oms'])) as $al): ?>
@@ -98,19 +103,6 @@ pagina_kop($titel, $oms, $url, $foto, $schema, $p['rijk']);
 <h2>Waarvoor kun je hier terecht?</h2>
 <ul class="kws"><?php foreach ($p['kw'] as $k): ?><li><?= e($k) ?></li><?php endforeach ?></ul>
 <?php endif ?>
-<h2>Beoordelingen</h2>
-<?php if ($p['bronnen']): ?>
-<ul>
-<?php foreach ($p['bronnen'] as $b): ?>
-<li><b><?= e($b[0]) ?></b>: <?= e($cijfer((float)$b[1])) ?> uit <?= $reviews((int)$b[2]) ?></li>
-<?php endforeach ?>
-</ul>
-<?php else: ?>
-<p>Er zijn nog geen reviews van deze praktijk gevonden.</p>
-<?php endif ?>
-<?php if ($gemiddeld !== null): ?>
-<p>Ter vergelijking: de <?= count($scores) ?> praktijken met reviews in <?= e($plaats) ?> krijgen gemiddeld een <?= e($cijfer($gemiddeld)) ?>.</p>
-<?php endif ?>
 <h2>Adres</h2>
 <p><?= e($naam) ?><br><?= e($straat) ?><br><?= e(trim($postcode . ' ' . $plaats)) ?></p>
 <?php if (!$p['lief'] && $liefste && $liefste['km'] <= 30): ?>
@@ -121,7 +113,7 @@ pagina_kop($titel, $oms, $url, $foto, $schema, $p['rijk']);
 <?php foreach ($buren as $q) { praktijk_kaart(['uitgelicht' => false] + $q, $q['km']); } ?>
 </ul>
 <div class="btns"><a class="btn" href="<?= e(plaats_link($pl)) ?>">Alle tandartsen in <?= e($plaats) ?></a><a class="btn o" href="/">Zoek op postcode</a></div>
-<p class="meta">Deze pagina is gemaakt door alletandartsen.nl, niet door de praktijk zelf. Cijfers en aantallen reviews via <?= $p['hand'] ? 'Google' : 'Zorgscore' ?>, bijgewerkt op <?= e(publieke_rijen()['stamp']) ?>. Afstanden zijn hemelsbreed. Is dit jouw praktijk? <a href="/aanmelden.php">Meld je aan</a> voor een profiel met foto en voorstelling.</p>
+<p class="meta">Deze pagina is gemaakt door alletandartsen.nl, niet door de praktijk zelf. Cijfers en aantallen reviews<?= $p['hand'] ? '' : ' via Zorgscore' ?>, bijgewerkt op <?= e(publieke_rijen()['stamp']) ?>. Afstanden zijn hemelsbreed. Is dit jouw praktijk? <a href="/aanmelden.php">Meld je aan</a> voor een profiel met foto en voorstelling.</p>
 </main>
 </body>
 </html>

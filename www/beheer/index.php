@@ -237,12 +237,12 @@ if ($p === 'praktijk') {
           <p class="meta">Wat je hier aanpast, blijft staan na de wekelijkse update.</p>
         </div>
         <div class="card"><h2>Profiel</h2>
-          <p class="meta">Zichtbaar op de site bij Lieve Tandartsen en praktijken met een abonnement. De kernwoorden zijn bij elke praktijk zichtbaar.</p>
+          <p class="meta">Zichtbaar op de site bij Lieve Tandartsen en praktijken met een abonnement. De kenmerken zijn bij elke praktijk zichtbaar.</p>
           <div class="photo"><?php if ($foto): ?><img src="../<?= e($foto) ?>" alt="Foto van de praktijk"><?php else: ?>Nog geen foto<?php endif; ?></div>
           <label class="f"><span>Foto of logo (JPG, PNG of WebP)</span><input type="file" name="foto" accept="image/jpeg,image/png,image/webp"></label>
           <?php if ($foto): ?><label class="chk"><input type="checkbox" name="foto_weg" value="1"> Foto verwijderen</label><?php endif; ?>
           <label class="f"><span>Korte voorstelling</span><textarea name="omschrijving" rows="12" maxlength="1500"><?= e(profiel_veld($u, $o, 'omschrijving')) ?></textarea></label>
-          <fieldset class="kwset"><legend>Kernwoorden</legend>
+          <fieldset class="kwset"><legend>Kenmerken</legend>
             <?php foreach (KERNWOORDEN as $groep => $woorden): ?>
               <div class="kwg"><b><?= e($groep) ?></b>
               <?php foreach ($woorden as $w): ?>

@@ -77,7 +77,7 @@ ul{padding-left:20px}
   <h1>Je praktijk in de kijker</h1>
   <p>Voor ongeveer € 100 per jaar krijgt je praktijk op alletandartsen.nl:</p>
   <ul>
-    <li>een eigen profiel met foto, voorstelling en kernwoorden zoals "angstbehandeling" of "nieuwe patiënten welkom"</li>
+    <li>een eigen profiel met foto, voorstelling en kenmerken zoals "angstbehandeling" of "nieuwe patiënten welkom"</li>
     <li>een plek als uitgelichte praktijk in de zoekresultaten bij jou in de buurt</li>
     <li>een widget met je cijfer voor je eigen website</li>
   </ul>

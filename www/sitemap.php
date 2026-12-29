@@ -1,5 +1,6 @@
 <?php
-// sitemap.xml (zie .htaccess): vaste pagina's, alle eigen praktijkpagina's en een pagina per plaats.
+// sitemap.xml (zie .htaccess): vaste pagina's, alle eigen praktijkpagina's een pagina per plaats
+// en een pagina per praktijk waar genoeg over te vertellen is.
 declare(strict_types=1);
 require __DIR__ . '/tandarts/plaatsen-gedeeld.php';
 header('Content-Type: application/xml; charset=utf-8');
@@ -10,6 +11,11 @@ foreach (lieve_paginas() as $p) {
 }
 foreach (plaatsen() as $pl) {
     $paden[] = plaats_link($pl);
+    foreach ($pl['p'] as $p) {
+        if ($p['rijk']) {
+            $paden[] = $p['link'];
+        }
+    }
 }
 echo '<?xml version="1.0" encoding="UTF-8"?>', "\n", '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">', "\n";
 foreach (array_unique($paden) as $pad) {

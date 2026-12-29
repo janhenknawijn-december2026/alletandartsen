@@ -1,13 +1,13 @@
 <?php
 // Eigen, vindbare pagina van een Lieve Tandarts: /tandarts/<plaats>/<praktijk>/ (zie .htaccess).
+// Andere praktijken gaan door naar praktijk.php.
 declare(strict_types=1);
 require __DIR__ . '/plaatsen-gedeeld.php';
 
 $alle = lieve_paginas();
 $p = $alle[(string)($_GET['slug'] ?? '')] ?? null;
 if (!$p || $p['oms'] === null) {
-    http_response_code(404);
-    readfile(ROOT . '/404.html');
+    require __DIR__ . '/praktijk.php';
     exit;
 }
 $basis = 'https://alletandartsen.nl';

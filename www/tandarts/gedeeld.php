@@ -55,7 +55,7 @@ function afstand(array $a, array $b): float
     return hypot(($a['lat'] - $b['lat']) * 110.57, ($a['lon'] - $b['lon']) * cos(deg2rad(52.5)) * 111.32);
 }
 
-function pagina_kop(string $titel, string $oms, string $url, ?string $foto = null, ?array $schema = null): void
+function pagina_kop(string $titel, string $oms, string $url, ?string $foto = null, ?array $schema = null, bool $index = true): void
 {
     header('Content-Type: text/html; charset=utf-8');
     ?>
@@ -66,6 +66,8 @@ function pagina_kop(string $titel, string $oms, string $url, ?string $foto = nul
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?= e($titel) ?></title>
 <meta name="description" content="<?= e($oms) ?>">
+<?php if (!$index): ?><meta name="robots" content="noindex">
+<?php endif ?>
 <link rel="canonical" href="<?= e($url) ?>">
 <meta property="og:title" content="<?= e($titel) ?>">
 <meta property="og:description" content="<?= e($oms) ?>">

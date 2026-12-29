@@ -25,6 +25,10 @@ const ZELFDE_NAAM = [
     ['Laren', '7245', 'Laren (Gelderland)'],
 ];
 
+// Een eigen pagina per praktijk is pas de moeite waard als er iets te vertellen is: een website en
+// genoeg reviews, of kernwoorden. Lager zetten geeft meer pagina's in de sitemap.
+const MIN_REVIEWS = 50;
+
 // De rijen die de zoekpagina ook krijgt (zie data.php)
 function publieke_rijen(): array
 {
@@ -95,7 +99,11 @@ function plaatsen(): array
             'uitgelicht' => !empty($r[14]), 'kw' => $r[15] ?? [],
             // Straat zonder de plaats erachter, want die staat al op de pagina
             'adres' => preg_replace('/^(.*?),\s*(\d{4})\s?([A-Z]{2}),.*$/u', '$1, $2 $3', (string)$r[9]),
-            'link' => $r[13]['pag'] ?? '/#' . $u,
+            'link' => $r[13]['pag'] ?? null,
+            'site' => $site === '' ? null : (preg_match('~^https?://~i', $site) ? $site : 'https://' . $site),
+            'bronnen' => array_values(array_filter($r[12] ?? [], fn($b) => (float)$b[1] > 0)), 'prof' => $r[13] ?? [],
+            // Paginanaam zoals op Zorgscore, dus die blijft gelijk als je de naam in de backoffice aanpast
+            'basis' => $slug . '/' . plaats_slug(explode('/', (string)$r[11])[1] ?? $r[0]),
         ];
         $uit[$slug] ??= ['slug' => $slug, 'naam' => $naam, 'officieel' => $slug === 'den-bosch' ? "'s-Hertogenbosch" : null, 'p' => []];
         // Dezelfde praktijk op hetzelfde adres staat soms twee keer op Zorgscore: de vermelding met de meeste reviews telt
@@ -104,8 +112,21 @@ function plaatsen(): array
             $uit[$slug]['p'][$k] = $p;
         }
     }
+    $keer = array_count_values(array_merge(...array_map(fn($pl) => array_column($pl['p'], 'basis'), array_values($uit))));
+    foreach (profielen_basis() as $b) {
+        $keer[$b['slug']] = ($keer[$b['slug']] ?? 0) + 1;
+    }
     foreach ($uit as &$pl) {
         $pl['p'] = array_values($pl['p']);
+        foreach ($pl['p'] as &$p) {
+            $p['eigen'] = $p['link'] !== null;   // Lieve Tandarts met een geschreven pagina
+            // Twee praktijken met dezelfde naam in één plaats: een stukje van het kenmerk erachter
+            $p['dubbel'] = $keer[$p['basis']] > 1;
+            $p['pslug'] = $p['basis'] . ($p['dubbel'] ? '-' . substr($p['uuid'], 0, 6) : '');
+            $p['rijk'] = !$p['eigen'] && ($p['kw'] || $p['uitgelicht'] || ($p['site'] !== null && array_sum(array_column($p['bronnen'], 2)) >= MIN_REVIEWS));
+            $p['link'] ??= $p['rijk'] ? '/tandarts/' . $p['pslug'] . '/' : '/#' . $p['uuid'];
+        }
+        unset($p);
         $pl['lat'] = middelste(array_column($pl['p'], 'lat'));
         $pl['lon'] = middelste(array_column($pl['p'], 'lon'));
     }
@@ -142,7 +163,7 @@ function praktijk_kaart(array $p, ?float $km = null): void
     ?>
 <li class="kaart<?= $p['lief'] ? ' lieve' : '' ?>">
 <div><h3><a href="<?= e($p['link']) ?>"><?= e($p['naam']) ?></a></h3>
-<div class="adr"><?= e($p['adres']) ?><?php if ($km !== null): ?>, <?= e($p['plaats']) ?> · <?= km_tekst($km) ?><?php endif ?></div>
+<div class="adr"><?= e($p['adres']) ?><?php if ($km !== null): ?>, <?= e($p['plaats']) ?> · <?= $km < 0.05 ? 'vlakbij' : km_tekst($km) ?><?php endif ?></div>
 <?php if ($p['uitgelicht'] || $p['lief'] || $p['geverifieerd'] || $p['kw']): ?>
 <div class="tags"><?php if ($p['uitgelicht']): ?><span>Uitgelicht</span><?php endif ?><?php if ($p['lief']): ?><span class="l">♥ De Lieve Tandarts</span><?php endif ?><?php if ($p['geverifieerd']): ?><span>✓ Geverifieerd</span><?php endif ?><?php foreach ($p['kw'] as $k): ?><span><?= e($k) ?></span><?php endforeach ?></div>
 <?php endif ?>

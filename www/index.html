@@ -61,7 +61,7 @@ header .logo{margin-bottom:calc(min(52vw,340px) + 12px)}
   <div class="wrap">
     <div class="logo"><svg viewBox="0 0 100 92" aria-hidden="true"><path d="M50 90C22 68 3 52 3 30 3 14 15 3 29 3c9 0 16 5 21 12C55 8 62 3 71 3c14 0 26 11 26 27 0 22-19 38-47 60z" fill="#1ee3a4"/></svg>alletandartsen.nl</div>
     <h1>Vind een tandarts bij jou in de buurt</h1>
-    <p>Alle tandartspraktijken in Nederland, met afstand en beoordelingen. Lieve Tandartsen, met keurmerk voor wie het spannend vindt, staan gemarkeerd.</p>
+    <p>Alle tandartspraktijken in Nederland. Zoek op afstand, zorgscore, of kenmerken zoals 'angstbehandeling'.</p>
     <form class="search" id="f">
       <input id="q" list="plaatsen" placeholder="Plaats of postcode, bijv. Hoorn of 8911" autocomplete="off" aria-label="Plaats of postcode">
       <datalist id="plaatsen"></datalist>
@@ -143,7 +143,7 @@ main{padding:14px 16px 40px}
 .kws{display:flex;flex-wrap:wrap;gap:6px}.kws span{background:var(--pinkbg);color:var(--pink);border-radius:99px;padding:4px 10px;font-weight:800;font-size:14px}
 </style>
 <main class="wrap">
-  <div class="kwf" id="kwf" role="group" aria-label="Filter op kernwoorden" hidden></div>
+  <div class="kwf" id="kwf" role="group" aria-label="Filter op kenmerken" hidden></div>
   <div class="count" id="count">Praktijken laden…</div>
   <div class="list" id="list"></div>
   <button class="more" id="more" type="button" hidden>Toon meer</button>
@@ -236,10 +236,10 @@ function profiel(id){
   ${p.lief?'<div class="lief-banner"><b>♥ De Lieve Tandarts</b><br>Deze praktijk is persoonlijk bezocht en heeft het keurmerk voor mensen die het spannend vinden om naar de tandarts te gaan.</div>':""}
   <div class="sec"><h4>Beoordelingen</h4><div class="big">${zs(p)}<div class="rows">${rows||'<p class="meta" style="margin:0">Nog geen reviews gevonden.</p>'}</div></div>
   <div class="btns" style="margin-top:14px"><a class="btn" href="https://www.zorgscore.nl/tandartsenpraktijk/${esc(p.u)}" target="_blank" rel="noopener">Alle reviews op Zorgscore</a></div></div>
-  ${rich&&(f.oms||f.kw||f.nieuw||f.med)?`<div class="sec"><h4>${f.oms||f.nieuw||f.med?"Even voorstellen":"Kernwoorden"}</h4>${f.nieuw?'<p class="nieuw">✓ Nieuwe patiënten welkom</p>':""}${f.oms?`<p class="oms">${esc(f.oms)}</p>`:""}${f.kw?`<div class="kws">${f.kw.map(k=>`<span>${esc(k)}</span>`).join("")}</div>`:""}${f.med?`<h4 style="margin-top:16px">Het team</h4><p class="oms">${esc(f.med)}</p>`:""}</div>`
+  ${rich&&(f.oms||f.kw||f.nieuw||f.med)?`<div class="sec"><h4>${f.oms||f.nieuw||f.med?"Even voorstellen":"Kenmerken"}</h4>${f.nieuw?'<p class="nieuw">✓ Nieuwe patiënten welkom</p>':""}${f.oms?`<p class="oms">${esc(f.oms)}</p>`:""}${f.kw?`<div class="kws">${f.kw.map(k=>`<span>${esc(k)}</span>`).join("")}</div>`:""}${f.med?`<h4 style="margin-top:16px">Het team</h4><p class="oms">${esc(f.med)}</p>`:""}</div>`
   :""}
-  ${!(rich&&f.kw)&&p.kw.length?`<div class="sec"><h4>Kernwoorden</h4><div class="kws">${p.kw.map(k=>`<span>${esc(k)}</span>`).join("")}</div></div>`:""}
-  ${rich?"":`<div class="sec"><h4>Basisvermelding</h4><p style="margin:0;color:var(--mute)">Deze praktijk heeft nog geen eigen profiel. Is dit jouw praktijk? <a href="aanmelden.php">Meld je aan</a> voor een profiel met foto, voorstelling en eigen kernwoorden.</p></div>`}
+  ${!(rich&&f.kw)&&p.kw.length?`<div class="sec"><h4>Kenmerken</h4><div class="kws">${p.kw.map(k=>`<span>${esc(k)}</span>`).join("")}</div></div>`:""}
+  ${rich?"":`<div class="sec"><h4>Basisvermelding</h4><p style="margin:0;color:var(--mute)">Deze praktijk heeft nog geen eigen profiel. Is dit jouw praktijk? <a href="aanmelden.php">Meld je aan</a> voor een profiel met foto, voorstelling en eigen kenmerken.</p></div>`}
   <div class="btns">${f.pag?`<a class="btn" href="${esc(f.pag)}">Meer over ${esc(p.name)}</a>`:""}${f.tel?`<a class="btn o" href="tel:${esc(f.tel.replace(/[^0-9+]/g,""))}">Bel ${esc(f.tel)}</a>`:""}${p.site?`<a class="btn o" href="${esc(/^https?:/.test(p.site)?p.site:"https:"+p.site)}" target="_blank" rel="noopener">Website</a>`:""}<a class="btn o" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.name+" "+(p.addr||p.town))}" target="_blank" rel="noopener">Route</a></div>
   </div>`;
   $("profiel").classList.add("open");$("profiel").scrollTop=0;
@@ -259,7 +259,7 @@ fetch("data.php").then(r=>r.json()).then(D=>{
   P=D.p.map((r,i)=>({id:String(r[11]).split("/").pop()||"p"+i,prof:r[13]||null,kw:r[15]||[],ab:!!r[14],name:r[0],town:r[1],lat:r[2],lon:r[3],s:r[4],n:r[5],src:r[6],ver:!!r[7],lief:!!r[8],addr:r[9],site:r[10],u:r[11],pl:r[12],hand:!!r[12]?.[0]?.[3]}));
   // Alleen kernwoorden tonen die bij minstens één praktijk staan, zodat een keuze nooit voor niets is
   const er=KW.filter(k=>P.some(p=>p.kw.includes(k)));
-  $("kwf").innerHTML="<b>Kernwoorden</b>"+er.map(k=>`<button class="chip" type="button" data-k="${esc(k)}" aria-pressed="false">${esc(k)}</button>`).join("");$("kwf").hidden=!er.length;
+  $("kwf").innerHTML="<b>Kenmerken</b>"+er.map(k=>`<button class="chip" type="button" data-k="${esc(k)}" aria-pressed="false">${esc(k)}</button>`).join("");$("kwf").hidden=!er.length;
   const T={},C={};
   for(const p of P){(T[p.town]??=[]).push(p);const pc=(p.addr.match(/(\d{4})\s?[A-Z]{2}/)||[])[1];if(pc)(C[pc]??=[]).push(p)}
   const mid=a=>[a.reduce((s,p)=>s+p.lat,0)/a.length,a.reduce((s,p)=>s+p.lon,0)/a.length];

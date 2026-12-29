@@ -1,7 +1,7 @@
 <?php
 // Eigen, vindbare pagina van een Lieve Tandarts: /tandarts/<plaats>/<praktijk>/ (zie .htaccess).
 declare(strict_types=1);
-require __DIR__ . '/gedeeld.php';
+require __DIR__ . '/plaatsen-gedeeld.php';
 
 $alle = lieve_paginas();
 $p = $alle[(string)($_GET['slug'] ?? '')] ?? null;
@@ -34,7 +34,7 @@ $buren = array_slice($buren, 0, 4);
 
 pagina_kop($titel, $oms, $url, $foto, $schema);
 ?>
-<nav aria-label="Kruimelpad"><a href="/">Alle tandartsen</a> › <a href="/tandarts/">Lieve Tandartsen</a> › <?= e($p['plaats']) ?></nav>
+<nav aria-label="Kruimelpad"><a href="/">Alle tandartsen</a> › <a href="/tandarts/">Lieve Tandartsen</a> › <a href="/tandarts/<?= e(plaats_slug($p['plaats'])) ?>/"><?= e($p['plaats']) ?></a></nav>
 <h1><?= e($p['naam']) ?></h1>
 <p class="onder">Tandarts in <?= e($p['plaats']) ?></p>
 <?php if ($p['foto']): ?>
@@ -60,7 +60,7 @@ pagina_kop($titel, $oms, $url, $foto, $schema);
 <li><a href="/tandarts/<?= e($q['slug']) ?>/"><?= e($q['naam']) ?></a>, <?= e($q['plaats']) ?> (<?= $d < 10 ? number_format($d, 1, ',', '') : round($d) ?> km)</li>
 <?php endforeach ?>
 </ul>
-<p><a href="/">Zoek tussen alle tandartsen in Nederland</a></p>
+<p>Liever eerst vergelijken? Bekijk <a href="/tandarts/<?= e(plaats_slug($p['plaats'])) ?>/">alle tandartsen in <?= e($p['plaats']) ?></a> of <a href="/">zoek in heel Nederland</a>.</p>
 <p class="meta">Cijfer en aantal reviews via Zorgscore, elke week bijgewerkt. Openingstijden en aanbod kunnen wijzigen; kijk voor de zekerheid op de website van de praktijk.</p>
 </main>
 </body>

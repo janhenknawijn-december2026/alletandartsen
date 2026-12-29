@@ -80,7 +80,7 @@ dt{font-weight:800}dd{margin:0}
 <body>
 <header><a href="/">♥ alletandartsen.nl</a></header>
 <main>
-<nav aria-label="Kruimelpad"><a href="/">Alle tandartsen</a> › Almere › Narcose Dental</nav>
+<nav aria-label="Kruimelpad"><a href="/">Alle tandartsen</a> › <a href="/tandarts/almere/">Almere</a> › Narcose Dental</nav>
 <h1>Tandarts onder narcose in Almere: Narcose Dental</h1>
 <p class="intro">Stel je een bezoek aan de tandarts al jaren uit? Heb je een sterke kokhalsreflex of zie je op tegen een grote behandeling? Narcose Dental in Almere is gespecialiseerd in tandheelkunde onder volledige narcose. Je slaapt terwijl de tandarts je gebit behandelt.</p>
 <?php if ($cijfer !== null): ?>
@@ -134,7 +134,7 @@ dt{font-weight:800}dd{margin:0}
 <dt>Di, wo</dt><dd>08.30 – 20.00 uur</dd>
 </dl>
 <div class="btns"><a class="btn" href="https://www.narcosedental.nl/inschrijven/" target="_blank" rel="noopener">Intake aanvragen</a><a class="btn o" href="https://www.google.com/maps/search/?api=1&amp;query=Narcose+Dental+Schoutstraat+120+Almere" target="_blank" rel="noopener">Route</a></div>
-<p>Liever eerst vergelijken? <a href="/">Zoek andere tandartsen in de buurt van Almere</a>.</p>
+<p>Liever eerst vergelijken? <a href="/tandarts/almere/">Bekijk alle tandartsen in Almere</a>.</p>
 <p class="meta">Cijfer en aantal reviews via Zorgscore, elke week bijgewerkt. Deze pagina geeft algemene informatie en vervangt geen advies van je tandarts of arts.</p>
 </main>
 </body>

@@ -123,7 +123,7 @@ function plaatsen(): array
             // Twee praktijken met dezelfde naam in één plaats: een stukje van het kenmerk erachter
             $p['dubbel'] = $keer[$p['basis']] > 1;
             $p['pslug'] = $p['basis'] . ($p['dubbel'] ? '-' . substr($p['uuid'], 0, 6) : '');
-            $p['rijk'] = !$p['eigen'] && ($p['kw'] || $p['uitgelicht'] || ($p['site'] !== null && array_sum(array_column($p['bronnen'], 2)) >= MIN_REVIEWS));
+            $p['rijk'] = !$p['eigen'] && (array_diff($p['kw'], ['Nieuwe patiënten welkom']) || $p['uitgelicht'] || ($p['site'] !== null && array_sum(array_column($p['bronnen'], 2)) >= MIN_REVIEWS));
             $p['link'] ??= $p['rijk'] ? '/tandarts/' . $p['pslug'] . '/' : '/#' . $p['uuid'];
         }
         unset($p);

@@ -221,6 +221,16 @@ function zorgscore(): array
         if (!is_array($d) || !isset($d['p'])) {
             $d = ['stamp' => '', 'p' => []];
         }
+        // Links naar websites die door anderen zijn overgenomen (gokken, porno) tonen we niet. Per praktijk staat in
+        // websites-weg.json de oude link; geeft Zorgscore later een andere link, dan komt die vanzelf terug.
+        // Een website die je zelf in de backoffice invult, gaat altijd voor.
+        $weg = json_decode((string)@file_get_contents(DATA_DIR . '/websites-weg.json'), true)['weg'] ?? [];
+        foreach ($weg ? $d['p'] : [] as $i => $r) {
+            $oud = $weg[uuid_of($r)]['site'] ?? null;
+            if ($oud !== null && $oud === $r[10]) {
+                $d['p'][$i][10] = '';
+            }
+        }
     }
     return $d;
 }
@@ -299,7 +309,7 @@ function profiel_van(string $u, ?array $o, array $kw, bool $lief): ?array
 // Verhoog v als rebuild_public_json andere gegevens gaat schrijven.
 function bron_versie(): string
 {
-    return 'v4-' . @filemtime(DATA_DIR . '/zorgscore.json') . '-' . @filemtime(DATA_DIR . '/kernwoorden.json') . '-' . @filemtime(DATA_DIR . '/profielen.json');
+    return 'v4-' . @filemtime(DATA_DIR . '/zorgscore.json') . '-' . @filemtime(DATA_DIR . '/kernwoorden.json') . '-' . @filemtime(DATA_DIR . '/profielen.json') . '-' . @filemtime(DATA_DIR . '/websites-weg.json');
 }
 
 // Voor data.php zolang de backoffice nog niet is ingesteld: Zorgscore met de overgenomen kernwoorden en basisprofielen.

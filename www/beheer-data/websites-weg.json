@@ -1,6 +1,41 @@
 {
- "uitleg": "Oude websites die nu van een gok- of pornosite zijn. Haal een regel weg om de link weer te tonen.",
+ "uitleg": "Oude websites die nu van een goksite, pornosite of vreemde webwinkel zijn. Haal een regel weg om de link weer te tonen.",
  "weg": {
+  "72615d61-1d6e-4fd2-9ffa-6c6acdefc608": {
+   "naam": "Tandartspraktijk Kanaalstraat",
+   "plaats": "Utrecht",
+   "site": "www.tandarts-kanaalstraat.nl",
+   "gaat_naar": "tandarts-kanaalstraat.nl",
+   "gezien": "2026-12-30"
+  },
+  "3c18d86b-c951-48fd-a4da-921c290e1a42": {
+   "naam": "Tandartspraktijk Verkade",
+   "plaats": "Utrecht",
+   "site": "www.tandartspraktijkverkade.nl",
+   "gaat_naar": "ital-china.ch",
+   "gezien": "2026-12-30"
+  },
+  "71a76a38-6652-4bba-b2ea-0e9008d50a53": {
+   "naam": "Donkervoort Nadibaidze Tandartsen",
+   "plaats": "Geldermalsen",
+   "site": "dntandartsen.nl",
+   "gaat_naar": "dntandartsen.nl",
+   "gezien": "2026-12-30"
+  },
+  "a88b5923-8629-411e-b01d-88a4dcb3767d": {
+   "naam": "Tandartspraktijk Aesthetic Design",
+   "plaats": "Lisse",
+   "site": "www.tanddesign.nl",
+   "gaat_naar": "tanddesign.nl",
+   "gezien": "2026-12-30"
+  },
+  "e4f58038-9992-40b6-af49-533a9712c989": {
+   "naam": "Tandartspraktijk TandMeer",
+   "plaats": "'s-Gravenhage",
+   "site": "tandmeer.nl",
+   "gaat_naar": "paraportatiles.online",
+   "gezien": "2026-12-30"
+  },
   "554fe30f-c0db-4b17-9e67-8837cee143b7": {
    "naam": "Tandartspraktijk Schubertstraat",
    "plaats": "Amsterdam",
@@ -43,6 +78,13 @@
    "gaat_naar": "tandartsscheltes.nl",
    "gezien": "2026-12-30"
   },
+  "a289949f-63e3-48f8-bd22-14eaa9361c1d": {
+   "naam": "Tandartspraktijk Vierambacht",
+   "plaats": "Rotterdam",
+   "site": "www.tandarts4ambacht.nl",
+   "gaat_naar": "tandarts4ambacht.nl",
+   "gezien": "2026-12-30"
+  },
   "d11dc9d6-cbf0-4d82-a1c3-854a6fb06942": {
    "naam": "Tandartspraktijk Du Maine & Van der Velden",
    "plaats": "Assen",
@@ -50,11 +92,46 @@
    "gaat_naar": "dumaine-vdvelden.nl",
    "gezien": "2026-12-30"
   },
+  "15a64d1b-5af2-4e37-a987-6757cb0a1944": {
+   "naam": "Tandartspraktijk Schumacher",
+   "plaats": "Ermelo",
+   "site": "www.tandartspraktijkschumacher.nl/praktijk",
+   "gaat_naar": "mantzgraveertechniek.nl",
+   "gezien": "2026-12-30"
+  },
   "acb542e5-8700-449c-b716-a4cb1ea7369b": {
    "naam": "Tandartspraktijk Waterlandlaan",
    "plaats": "Purmerend",
    "site": "www.tpwaterlandlaan.nl",
    "gaat_naar": "m.ganobet171.com",
+   "gezien": "2026-12-30"
+  },
+  "a40c5982-ea0f-47c7-91d2-8b12352833d8": {
+   "naam": "Tandartspraktijk Reuvers",
+   "plaats": "Lelystad",
+   "site": "www.tandartsreuvers.nl",
+   "gaat_naar": "tandartsreuvers.nl",
+   "gezien": "2026-12-30"
+  },
+  "eac0a8d4-631e-45e9-ad20-db97ed5214da": {
+   "naam": "Tandartsenpraktijk Vega Sanchez",
+   "plaats": "Bergen op Zoom",
+   "site": "www.vegasanchez.nl",
+   "gaat_naar": "vegasanchez.nl",
+   "gezien": "2026-12-30"
+  },
+  "e4d5ee60-e424-4ffe-a596-c8b6c6c7817d": {
+   "naam": "Tandartspraktijk van Gendt",
+   "plaats": "Schiedam",
+   "site": "www.djvangendt.nl",
+   "gaat_naar": "xjs.uk.com",
+   "gezien": "2026-12-30"
+  },
+  "85c302a3-dc03-40c5-a101-c58d43180e7f": {
+   "naam": "Tandartspraktijk Snurkenzo - Castelein",
+   "plaats": "Goes",
+   "site": "www.snurkenzo.com",
+   "gaat_naar": "snurkenzo.com",
    "gezien": "2026-12-30"
   },
   "0cf8f7eb-e9a9-4ab9-9ae4-56a4afe61534": {
@@ -71,11 +148,81 @@
    "gaat_naar": "tandartsbakkeveen.nl",
    "gezien": "2026-12-30"
   },
+  "cd8a7a3a-f529-4c16-a2f3-5ca65eb5ff11": {
+   "naam": "Tandartspraktijk Vincent",
+   "plaats": "Brunssum",
+   "site": "tandartsvincent.nl",
+   "gaat_naar": "tandartsvincent.nl",
+   "gezien": "2026-12-30"
+  },
+  "9f9b104a-9c90-41da-bc26-db5904b43e75": {
+   "naam": "Tandartspraktijk Becker",
+   "plaats": "Geleen",
+   "site": "www.tandartspraktijkbecker.nl",
+   "gaat_naar": "tandartspraktijkbecker.nl",
+   "gezien": "2026-12-30"
+  },
+  "bb0358b8-34f6-4b0e-baab-84b9fce9ab06": {
+   "naam": "Tandartspraktijk Siermann",
+   "plaats": "Hardinxveld-Giessendam",
+   "site": "www.tandartssiermann.nl",
+   "gaat_naar": "hoki78.tech",
+   "gezien": "2026-12-30"
+  },
+  "b073f7dc-9081-47c6-8d79-89a77d39d4be": {
+   "naam": "Tandartspraktijk Kroese",
+   "plaats": "Leersum",
+   "site": "www.praktijkkroese.nl",
+   "gaat_naar": "praktijkkroese.nl",
+   "gezien": "2026-12-30"
+  },
+  "a4f84c5b-81c4-499f-9a55-5c1882f21b2a": {
+   "naam": "Tandartspraktijk Nieuwland",
+   "plaats": "Leiderdorp",
+   "site": "tandartspraktijknieuwland.nl",
+   "gaat_naar": "tandartspraktijknieuwland.nl",
+   "gezien": "2026-12-30"
+  },
+  "fc1ce375-12e7-4a4e-ab79-17859737dde0": {
+   "naam": "Tandartspraktijk Zwaluwlaan",
+   "plaats": "Noordwijkerhout",
+   "site": "www.tandartspraktijkzwaluwlaan.nl",
+   "gaat_naar": "tandartspraktijkzwaluwlaan.nl",
+   "gezien": "2026-12-30"
+  },
+  "6875d09c-6d29-43e2-86e0-acf6af8d1d1e": {
+   "naam": "Tandartspraktijk van de Loo",
+   "plaats": "Oosterhout",
+   "site": "www.tandartsvandeloo.nl",
+   "gaat_naar": "tandartsvandeloo.nl",
+   "gezien": "2026-12-30"
+  },
+  "78fa95aa-9595-43c8-b4b5-2449d327a3b9": {
+   "naam": "Tandartspraktijk Suchett-Kaye",
+   "plaats": "Spijkenisse",
+   "site": "www.suchettkaye-tandarts.nl",
+   "gaat_naar": "wijsmanduurzaam.nl",
+   "gezien": "2026-12-30"
+  },
+  "4e3a79d4-e76c-4cc3-9522-f1a2262f8fad": {
+   "naam": "Tandartspraktijk Maaspoort",
+   "plaats": "Weert",
+   "site": "www.tandartsmaaspoort.nl",
+   "gaat_naar": "slimmecasinokeuze.com",
+   "gezien": "2026-12-30"
+  },
   "9d6b8deb-895d-4822-985e-463db52c9b58": {
    "naam": "Tandartspraktijk Lageveen",
    "plaats": "Wierden",
    "site": "www.tandartspraktijklageveen.nl",
    "gaat_naar": "tandartspraktijklageveen.nl",
+   "gezien": "2026-12-30"
+  },
+  "d952a32f-fcd1-4788-8db7-c827e2143fb7": {
+   "naam": "Tandartspraktijk Crooijmans",
+   "plaats": "Zoetermeer",
+   "site": "www.tandartscrooijmans.nl",
+   "gaat_naar": "tandartscrooijmans.nl",
    "gezien": "2026-12-30"
   }
  }

@@ -41,7 +41,7 @@ pagina_kop($titel, $oms, $url, $foto, $schema);
 <img class="foto<?= $p['logo'] ? ' logo' : (!$p['maat'] || $p['maat'][0] * 2 < $p['maat'][1] * 3 ? ' liggend' : '') ?>" src="/<?= e($p['foto']) ?>" alt="<?= e($p['alt']) ?>"<?= $p['maat'] ? ' width="' . $p['maat'][0] . '" height="' . $p['maat'][1] . '"' : '' ?>>
 <?php endif ?>
 <?php if ($p['cijfer'] !== null): ?>
-<div class="score"><svg viewBox="0 0 100 91" role="img" aria-label="Score <?= e($p['cijfer']) ?>"><path d="M50 86.5C28 75 5 56 5 31 5 15 15 5 28.5 5 38 5 45.5 10 50 18.5 54.5 10 62 5 71.5 5 85 5 95 15 95 31 95 56 72 75 50 86.5Z" fill="#5eec9c"/><text x="50" y="55" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="32" fill="#14213a"><?= e($p['cijfer']) ?></text></svg><div><b><?= $p['aantal'] ?> review<?= $p['aantal'] === 1 ? '' : 's' ?></b><br><a href="https://www.zorgscore.nl/tandartsenpraktijk/<?= e($p['zorgscore']) ?>" target="_blank" rel="noopener">Bekijk de beoordelingen op zorgscore.nl</a></div></div>
+<div class="score"><svg viewBox="0 0 100 91" role="img" aria-label="Score <?= e($p['cijfer']) ?>"><path d="M50 86.5C28 75 5 56 5 31 5 15 15 5 28.5 5 38 5 45.5 10 50 18.5 54.5 10 62 5 71.5 5 85 5 95 15 95 31 95 56 72 75 50 86.5Z" fill="#5eec9c"/><text x="50" y="55" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="32" fill="#14213a"><?= e($p['cijfer']) ?></text></svg><div><b><?= $p['aantal'] ?> review<?= $p['aantal'] === 1 ? '' : 's' ?></b><?php if (!$p['hand']): ?><br><a href="https://www.zorgscore.nl/tandartsenpraktijk/<?= e($p['zorgscore']) ?>" target="_blank" rel="noopener">Bekijk de beoordelingen op zorgscore.nl</a><?php endif ?></div></div>
 <?php endif ?>
 <?php foreach (preg_split('/\R{2,}/', trim($p['oms'])) as $al): ?>
 <p><?= nl2br(e($al)) ?></p>
@@ -51,6 +51,10 @@ pagina_kop($titel, $oms, $url, $foto, $schema);
 <?php if ($p['kw']): ?>
 <h2>Waarvoor kun je hier terecht?</h2>
 <ul class="kws"><?php foreach ($p['kw'] as $k): ?><li><?= e($k) ?></li><?php endforeach ?></ul>
+<?php endif ?>
+<?php if ($p['med']): ?>
+<h2>Het team</h2>
+<p><?= nl2br(e($p['med'])) ?></p>
 <?php endif ?>
 <h2>Adres</h2>
 <p><?= e($p['naam']) ?><br><?= $adres ? e($adres[1]) . '<br>' . e($adres[2] . ' ' . $adres[3]) : e($p['adres']) ?></p>

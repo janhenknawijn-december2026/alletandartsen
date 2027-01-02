@@ -103,6 +103,10 @@ pagina_kop($titel, $oms, $url, $foto, $schema, $p['rijk']);
 <h2>Waarvoor kun je hier terecht?</h2>
 <ul class="kws"><?php foreach ($p['kw'] as $k): ?><li><?= e($k) ?></li><?php endforeach ?></ul>
 <?php endif ?>
+<?php if (!empty($p['prof']['med'])): ?>
+<h2>Het team</h2>
+<p><?= nl2br(e($p['prof']['med'])) ?></p>
+<?php endif ?>
 <h2>Adres</h2>
 <p><?= e($naam) ?><br><?= e($straat) ?><br><?= e(trim($postcode . ' ' . $plaats)) ?></p>
 <?php if (!$p['lief'] && $liefste && $liefste['km'] <= 30): ?>

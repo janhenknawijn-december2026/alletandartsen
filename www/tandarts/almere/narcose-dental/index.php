@@ -1,40 +1,39 @@
 <?php
-// Eigen, vindbare pagina voor Narcose Dental (Almere). De tekst staat hier vast;
-// cijfer en aantal reviews komen uit de wekelijkse update.
+// Eigen, vindbare pagina voor Narcose Dental (Almere). De uitleg over narcose en de openingstijden staan hier vast.
+// De rest (foto, naam, adres, telefoon, website, kenmerken, team, label) komt uit de backoffice; een eigen
+// voorstelling uit de backoffice komt in de plaats van de vaste inleiding.
 declare(strict_types=1);
-require_once __DIR__ . '/../../../beheer/lib.php';
+require_once __DIR__ . '/../../gedeeld.php';
 
-const NARCOSE_DENTAL = 'a9fa89ed-08aa-4d29-bb2b-b5c994e4c383';
-$rij = null;
-foreach (zorgscore()['p'] as $r) {
-    if (uuid_of($r) === NARCOSE_DENTAL) {
-        $rij = $r;
-        break;
-    }
+$slug = 'almere/narcose-dental';
+$p = lieve_paginas()[$slug] ?? null;
+if (!$p) {
+    // Verborgen of zonder label: zelfde gedrag als bij de andere praktijken
+    $_GET['slug'] = $slug;
+    require __DIR__ . '/../../praktijk.php';
+    exit;
 }
-$cijfer = $rij && (int)$rij[5] > 0 ? ((float)$rij[4] === 10.0 ? '10' : number_format((float)$rij[4], 1, ',', '')) : null;
+$eigenOms = $p['oms'] !== null && $p['oms'] !== (profielen_basis()[$p['uuid']]['oms'] ?? null) ? $p['oms'] : null;
+$telnr = $p['tel'] ? preg_replace('/[^0-9+]/', '', $p['tel']) : null;
+$adres = preg_match('/^(.*?),\s*(\d{4}\s?[A-Z]{2}),\s*(.*)$/', (string)$p['adres'], $m) ? $m : null;
+$foto = $p['foto'] ? 'https://alletandartsen.nl/' . $p['foto'] : null;
 $url = 'https://alletandartsen.nl/tandarts/almere/narcose-dental/';
-$titel = 'Tandarts onder narcose in Almere | Narcose Dental';
+$titel = 'Tandarts onder narcose in Almere | ' . $p['naam'];
 $oms = 'Bang voor de tandarts of een grote behandeling nodig? Bij Narcose Dental in Almere word je onder narcose behandeld. Lees hoe het gaat en bekijk reviews.';
-$schema = [
+$schema = array_filter([
     '@context' => 'https://schema.org',
     '@type' => 'Dentist',
-    'name' => 'Narcose Dental',
-    'url' => 'https://www.narcosedental.nl/',
-    'telephone' => '+31362030839',
-    'address' => [
-        '@type' => 'PostalAddress',
-        'streetAddress' => 'Schoutstraat 120',
-        'postalCode' => '1315 EZ',
-        'addressLocality' => 'Almere',
-        'addressCountry' => 'NL',
-    ],
-    'geo' => ['@type' => 'GeoCoordinates', 'latitude' => 52.37409, 'longitude' => 5.21622],
+    'name' => $p['naam'],
+    'url' => $p['site'],
+    'telephone' => $telnr ? preg_replace('/^0/', '+31', $telnr) : null,
+    'image' => $foto,
+    'address' => $adres ? ['@type' => 'PostalAddress', 'streetAddress' => $adres[1], 'postalCode' => $adres[2], 'addressLocality' => $adres[3], 'addressCountry' => 'NL'] : null,
+    'geo' => ['@type' => 'GeoCoordinates', 'latitude' => $p['lat'], 'longitude' => $p['lon']],
     'openingHoursSpecification' => [
         ['@type' => 'OpeningHoursSpecification', 'dayOfWeek' => ['Monday', 'Thursday', 'Friday'], 'opens' => '08:30', 'closes' => '17:00'],
         ['@type' => 'OpeningHoursSpecification', 'dayOfWeek' => ['Tuesday', 'Wednesday'], 'opens' => '08:30', 'closes' => '20:00'],
     ],
-];
+]);
 ?>
 <!DOCTYPE html>
 <html lang="nl">
@@ -47,7 +46,8 @@ $schema = [
 <meta property="og:title" content="<?= e($titel) ?>">
 <meta property="og:description" content="<?= e($oms) ?>">
 <meta property="og:url" content="<?= e($url) ?>">
-<link href="/fonts/nunito.css" rel="stylesheet">
+<?php if ($foto): ?><meta property="og:image" content="<?= e($foto) ?>">
+<?php endif ?><link href="/fonts/nunito.css" rel="stylesheet">
 <script type="application/ld+json"><?= json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?></script>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f5f7fb,#0e1522);--card:light-dark(#fff,#161f30);--ink:light-dark(#14213a,#e9eef8);--mute:light-dark(#5d6880,#9eabc4);--line:light-dark(#e1e6ef,#263248);--navy:#13315c;--navy2:light-dark(#13315c,#2b4f86);--pink:light-dark(#b8325a,#f08aa6);--pinkbg:light-dark(#fdebf0,#3a1c26)}
@@ -72,6 +72,10 @@ nav a{color:inherit}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border-radius:14px;background:var(--navy2);color:#fff;font-weight:800;text-decoration:none}
 .btn.o{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
 li{margin-bottom:6px}
+.foto{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:50% 20%;border-radius:18px;margin:16px 0}
+.foto.logo{width:min(360px,100%);aspect-ratio:auto;object-fit:contain;background:#fff;padding:12px;border:1px solid var(--line)}
+.kws{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:20px 0}
+.kws li{margin:0;background:var(--pinkbg);color:var(--pink);border-radius:99px;padding:4px 12px;font-weight:800;font-size:15px}
 dl{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px}
 dt{font-weight:800}dd{margin:0}
 .meta{color:var(--mute);font-size:14px;margin-top:32px}
@@ -80,18 +84,28 @@ dt{font-weight:800}dd{margin:0}
 <body>
 <header><a href="/">♥ alletandartsen.nl</a></header>
 <main>
-<nav aria-label="Kruimelpad"><a href="/">Alle tandartsen</a> › <a href="/tandarts/almere/">Almere</a> › Narcose Dental</nav>
-<h1>Tandarts onder narcose in Almere: Narcose Dental</h1>
-<p class="intro">Stel je een bezoek aan de tandarts al jaren uit? Heb je een sterke kokhalsreflex of zie je op tegen een grote behandeling? Narcose Dental in Almere is gespecialiseerd in tandheelkunde onder volledige narcose. Je slaapt terwijl de tandarts je gebit behandelt.</p>
-<?php if ($cijfer !== null): ?>
-<div class="score"><svg viewBox="0 0 100 91" role="img" aria-label="Score <?= e($cijfer) ?>"><path d="M50 86.5C28 75 5 56 5 31 5 15 15 5 28.5 5 38 5 45.5 10 50 18.5 54.5 10 62 5 71.5 5 85 5 95 15 95 31 95 56 72 75 50 86.5Z" fill="#5eec9c"/><text x="50" y="55" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="32" fill="#14213a"><?= e($cijfer) ?></text></svg><div><b><?= (int)$rij[5] ?> reviews</b><br><a href="https://www.zorgscore.nl/tandartsenpraktijk/<?= e($rij[11]) ?>" target="_blank" rel="noopener">Bekijk de beoordelingen op zorgscore.nl</a></div></div>
+<nav aria-label="Kruimelpad"><a href="/">Alle tandartsen</a> › <a href="/tandarts/almere/">Almere</a> › <?= e($p['naam']) ?></nav>
+<h1>Tandarts onder narcose in Almere: <?= e($p['naam']) ?></h1>
+<?php if ($p['foto']): ?>
+<img class="foto<?= $p['logo'] ? ' logo' : '' ?>" src="/<?= e($p['foto']) ?>" alt="<?= e($p['alt']) ?>">
 <?php endif ?>
-<div class="btns"><a class="btn" href="tel:+31362030839">Bel 036 203 08 39</a><a class="btn o" href="https://www.narcosedental.nl/" target="_blank" rel="noopener">Naar de website</a></div>
+<?php if ($eigenOms !== null): foreach (preg_split('/\R{2,}/', trim($eigenOms)) as $al): ?>
+<p><?= nl2br(e($al)) ?></p>
+<?php endforeach; else: ?>
+<p class="intro">Stel je een bezoek aan de tandarts al jaren uit? Heb je een sterke kokhalsreflex of zie je op tegen een grote behandeling? Narcose Dental in Almere is gespecialiseerd in tandheelkunde onder volledige narcose. Je slaapt terwijl de tandarts je gebit behandelt.</p>
+<?php endif ?>
+<?php if ($p['cijfer'] !== null): ?>
+<div class="score"><svg viewBox="0 0 100 91" role="img" aria-label="Score <?= e($p['cijfer']) ?>"><path d="M50 86.5C28 75 5 56 5 31 5 15 15 5 28.5 5 38 5 45.5 10 50 18.5 54.5 10 62 5 71.5 5 85 5 95 15 95 31 95 56 72 75 50 86.5Z" fill="#5eec9c"/><text x="50" y="55" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="32" fill="#14213a"><?= e($p['cijfer']) ?></text></svg><div><b><?= $p['aantal'] ?> reviews</b><?php if (!$p['hand']): ?><br><a href="https://www.zorgscore.nl/tandartsenpraktijk/<?= e($p['zorgscore']) ?>" target="_blank" rel="noopener">Bekijk de beoordelingen op zorgscore.nl</a><?php endif ?></div></div>
+<?php endif ?>
+<div class="btns"><?php if ($telnr): ?><a class="btn" href="tel:<?= e($telnr) ?>">Bel <?= e($p['tel']) ?></a><?php endif ?><?php if ($p['site']): ?><a class="btn o" href="<?= e($p['site']) ?>" target="_blank" rel="noopener">Naar de website</a><?php endif ?></div>
+<?php if ($p['kw']): ?>
+<ul class="kws"><?php foreach ($p['kw'] as $k): ?><li><?= e($k) ?></li><?php endforeach ?></ul>
+<?php endif ?>
 
 <h2>Voor wie is een narcosetandarts?</h2>
 <p>Mensen kiezen om verschillende redenen voor een behandeling onder narcose. De één is bang voor de tandarts, de ander moet kokhalzen zodra er iets in de mond komt. Ook als er veel tegelijk moet gebeuren, kan narcose een mogelijkheid zijn.</p>
 <p>Ben je lang niet geweest en schaam je je voor je gebit? Het team laat weten dat het niet oordeelt, wat je reden ook is. Je vindt er geen witte jassen en je krijgt rustig uitleg over elke stap.</p>
-<div class="lief"><b>♥ De Lieve Tandarts</b><br>Narcose Dental heeft het keurmerk van De Lieve Tandarts, voor praktijken met extra aandacht voor mensen die de tandarts spannend vinden.</div>
+<div class="lief"><b>♥ De Lieve Tandarts</b><br><?= e($p['naam']) ?> heeft het keurmerk van De Lieve Tandarts, voor praktijken met extra aandacht voor mensen die de tandarts spannend vinden.</div>
 
 <h2>Welke behandelingen kunnen onder narcose?</h2>
 <p>Bij Narcose Dental kun je voor de gewone tandheelkundige behandelingen onder narcose terecht:</p>
@@ -125,15 +139,19 @@ dt{font-weight:800}dd{margin:0}
 <h3>Kan ik ook ’s avonds terecht?</h3>
 <p>Op dinsdag en woensdag is de praktijk tot 20.00 uur open. Soms zijn ook andere avonden of het weekend mogelijk. Vraag ernaar als je belt.</p>
 
+<?php if ($p['med']): ?>
+<h2>Het team</h2>
+<p><?= nl2br(e($p['med'])) ?></p>
+<?php endif ?>
 <h2>Adres en openingstijden</h2>
 <p>De praktijk zit in het centrum van Almere, volgens de praktijk op 3 minuten lopen van het station. Kom je met de auto, dan is er een parkeergarage vlakbij.</p>
 <dl>
-<dt>Adres</dt><dd>Schoutstraat 120, 1315 EZ Almere</dd>
-<dt>Telefoon</dt><dd><a href="tel:+31362030839">036 203 08 39</a></dd>
-<dt>Ma, do, vr</dt><dd>08.30 – 17.00 uur</dd>
+<dt>Adres</dt><dd><?= e($adres ? $adres[1] . ', ' . $adres[2] . ' ' . $adres[3] : $p['adres']) ?></dd>
+<?php if ($telnr): ?><dt>Telefoon</dt><dd><a href="tel:<?= e($telnr) ?>"><?= e($p['tel']) ?></a></dd>
+<?php endif ?><dt>Ma, do, vr</dt><dd>08.30 – 17.00 uur</dd>
 <dt>Di, wo</dt><dd>08.30 – 20.00 uur</dd>
 </dl>
-<div class="btns"><a class="btn" href="https://www.narcosedental.nl/inschrijven/" target="_blank" rel="noopener">Intake aanvragen</a><a class="btn o" href="https://www.google.com/maps/search/?api=1&amp;query=Narcose+Dental+Schoutstraat+120+Almere" target="_blank" rel="noopener">Route</a></div>
+<div class="btns"><a class="btn" href="https://www.narcosedental.nl/inschrijven/" target="_blank" rel="noopener">Intake aanvragen</a><a class="btn o" href="https://www.google.com/maps/search/?api=1&amp;query=<?= e(rawurlencode($p['naam'] . ' ' . $p['adres'])) ?>" target="_blank" rel="noopener">Route</a></div>
 <p>Liever eerst vergelijken? <a href="/tandarts/almere/">Bekijk alle tandartsen in Almere</a>.</p>
 <p class="meta">Cijfer en aantal reviews via Zorgscore, elke week bijgewerkt. Deze pagina geeft algemene informatie en vervangt geen advies van je tandarts of arts.</p>
 </main>

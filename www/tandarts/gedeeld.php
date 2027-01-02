@@ -34,14 +34,25 @@ function lieve_paginas(): array
         $foto = profiel_veld($u, $o, 'foto');
         $eigen = $foto !== null && $foto === ($b['foto'] ?? null);
         $site = (string)$of('website', $r[10]);
+        // Net als op de zoekpagina: eigen Google-cijfer zolang Zorgscore niets heeft, en het vinkje voor nieuwe patiënten
+        $hand = $o && $o['google_cijfer'] !== null && (float)$r[4] == 0.0;
+        if ($hand) {
+            $r[4] = round((float)$o['google_cijfer'], 1);
+            $r[5] = (int)($o['google_aantal'] ?? 0);
+            $r[6] = 'Google';
+        }
+        $kw = kernwoorden_van($u, $o);
+        if ($o && (int)$o['nieuw'] === 1 && !in_array('Nieuwe patiënten welkom', $kw, true)) {
+            $kw[] = 'Nieuwe patiënten welkom';
+        }
         $uit[$b['slug']] = [
             'uuid' => $u, 'slug' => $b['slug'], 'naam' => $of('naam', $r[0]), 'plaats' => $b['plaats'],
             'adres' => $of('adres', $r[9]), 'lat' => $r[2], 'lon' => $r[3],
             'cijfer' => (int)$r[5] > 0 ? ((float)$r[4] === 10.0 ? '10' : number_format((float)$r[4], 1, ',', '')) : null,
-            'aantal' => (int)$r[5], 'bron' => $r[6], 'zorgscore' => $r[11],
+            'aantal' => (int)$r[5], 'bron' => $r[6], 'zorgscore' => $r[11], 'hand' => $hand,
             'site' => $site === '' ? null : (preg_match('~^https?://~i', $site) ? $site : 'https://' . $site),
             'tel' => profiel_veld($u, $o, 'telefoon'), 'oms' => $oms,
-            'kort' => $b['kort'] ?? null, 'kw' => kernwoorden_van($u, $o),
+            'kort' => $b['kort'] ?? null, 'kw' => $kw, 'med' => ($o['medewerkers'] ?? '') ?: null,
             'foto' => $foto, 'alt' => $eigen ? $b['alt'] : 'Foto van ' . $of('naam', $r[0]),
             'maat' => $eigen ? [$b['fb'], $b['fh']] : null, 'logo' => $eigen && !empty($b['logo']),
         ];

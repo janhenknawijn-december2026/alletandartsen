@@ -1,5 +1,5 @@
 {
- "uitleg": "Oude websites die nu van een goksite, pornosite of vreemde webwinkel zijn. Haal een regel weg om de link weer te tonen.",
+ "uitleg": "Oude websites die nu van een goksite, pornosite of vreemde webwinkel zijn. Haal een regel weg om de link weer te tonen. Ook websites die niet meer bestaan (adres opgeheven, te koop of leeg) staan hier; haal de regel weg als de website terugkomt.",
  "weg": {
   "72615d61-1d6e-4fd2-9ffa-6c6acdefc608": {
    "naam": "Tandartspraktijk Kanaalstraat",
@@ -224,6 +224,1294 @@
    "site": "www.tandartscrooijmans.nl",
    "gaat_naar": "tandartscrooijmans.nl",
    "gezien": "2026-12-30"
+  },
+  "62e57961-c34e-4ba9-bf11-cfd2ad9836f0": {
+   "naam": "Tandartspraktijk DentAlmere",
+   "plaats": "Almere",
+   "site": "dentalmere.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "b807d355-5b10-4f1d-9ad3-89ab3a69c50d": {
+   "naam": "Tandartsenpraktijk Hoogeveen",
+   "plaats": "Hoogeveen",
+   "site": "www.medimondzorg.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "9b15b9f1-83c1-4574-904c-a6ef466c3976": {
+   "naam": "Tandartsenpraktijk van Pelt",
+   "plaats": "Tilburg",
+   "site": "www.tandartsenpraktijkvanpelt.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "9ff557a2-c490-4675-beed-f5862694ddbb": {
+   "naam": "Tandartspraktijk Bovens",
+   "plaats": "Roosendaal",
+   "site": "www.tandartspraktijk-bovens.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "bf16d824-e752-4250-8f42-a6cb1b229788": {
+   "naam": "Tandartspraktijk Dorpsplein",
+   "plaats": "Benschop",
+   "site": "www.tandartsroseboom.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "b27cfa5f-b40a-4625-88c5-2f7a25bcb7dd": {
+   "naam": "Tandartspraktijk Bell",
+   "plaats": "Oegstgeest",
+   "site": "www.tandartsbell.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "178e9906-a24a-479f-8e72-90da64438023": {
+   "naam": "Tandartspraktijk Tieleman",
+   "plaats": "Wijchen",
+   "site": "www.tandartspraktijktieleman.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "39bb0c06-1fe0-4da5-9781-d34d01abfd41": {
+   "naam": "Tandartspraktijk Van Heeckeren",
+   "plaats": "Geertruidenberg",
+   "site": "www.tandartsgeertuidenberg.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "a4ee5eee-0762-43ca-b500-2a7cc0cfee37": {
+   "naam": "Tandartspraktijk Zaheddi",
+   "plaats": "Ommen",
+   "site": "www.tandartspraktijkzaheddi.com",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "22f865dc-c3d7-4e90-97ef-ecfd9f6ea093": {
+   "naam": "Tandheelkundig Centrum Bladel",
+   "plaats": "Bladel",
+   "site": "www.tandheelkundigcentrumbladel.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "94a69580-22cf-4398-8e8f-2f7fc0021ed5": {
+   "naam": "Tandheelkundig Centrum Rijnsburg",
+   "plaats": "Rijnsburg",
+   "site": "www.tcrijnsburg.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "a6272cdf-debe-46d6-9382-52fc68fbdc2e": {
+   "naam": "Asnaan Dental Tandartspraktijk",
+   "plaats": "'s-Gravenhage",
+   "site": "asnaandental.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "c123f051-1f4a-4e73-968f-1ce2fb5a80e6": {
+   "naam": "Bravo'Smile Dental Design",
+   "plaats": "Leidschendam",
+   "site": "nl.bravosmileclinic.com",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "b77940e7-2eb2-45fe-8655-2360ea5f44bf": {
+   "naam": "Endo XL (Dental XL)",
+   "plaats": "'s-Gravenhage",
+   "site": "endoxl.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "7bb71906-ac1d-4f17-a7f1-19029e4b3543": {
+   "naam": "Kliniek voor Cosmetische Tandheelkunde Topfacings",
+   "plaats": "Arnhem",
+   "site": "www.kliniekvoorcosmetischetandheelkunde.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "c56654c3-7ad7-4121-9d60-df2321d22b4d": {
+   "naam": "Tandartspraktijk Houben",
+   "plaats": "Driebergen-Rijsenburg",
+   "site": "www.tandartspraktijkhouben.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "ef85c986-627a-47b7-a18a-b19058ee09cd": {
+   "naam": "Tandartspraktijk Mondzorg Viskil",
+   "plaats": "Sliedrecht",
+   "site": "www.mondzorgviskil.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "61507d79-e985-458f-a16f-4ac499f38654": {
+   "naam": "Tandartspraktijk Toetenel & de Laat",
+   "plaats": "'s-Gravenhage",
+   "site": "toeteneldelaat.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "75962ca3-6456-4e7a-b81a-16c172dca759": {
+   "naam": "Tandartspraktijk Benoordenhout",
+   "plaats": "'s-Gravenhage",
+   "site": "www.benoordenhouttandartspraktijk.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "fcd48511-5474-454c-b178-597d30cd06e0": {
+   "naam": "Tandartspraktijk Van de Veer Osdorp",
+   "plaats": "Amsterdam",
+   "site": "www.tandartsenpraktijkvandeveer.n",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "83321216-f761-4805-b448-579fae704b58": {
+   "naam": "Tandartspraktijk Houtrust",
+   "plaats": "'s-Gravenhage",
+   "site": "www.tandartshoutrust.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "42dadbb2-d2fe-4a31-9562-8a36b5f6635c": {
+   "naam": "Tandheelkundig centrum van Halderen",
+   "plaats": "Amsterdam",
+   "site": "www.thcvanhalderen.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "8db14f42-709e-4a2e-8099-bbbfdf0f90c0": {
+   "naam": "Tandartspraktijk Mondzorg Pendrecht",
+   "plaats": "Rotterdam",
+   "site": "www.mondzorgpendrecht.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "a737b560-dfb1-4adb-9a6f-9b9081872c02": {
+   "naam": "Tandartspraktijk Zeemanlaan",
+   "plaats": "Utrecht",
+   "site": "tandartszeemanlaan.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "c7332e37-6e32-4353-9fe7-2e263b3f622c": {
+   "naam": "Tandartspraktijk Bosma",
+   "plaats": "Apeldoorn",
+   "site": "www.tandartsbosma.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "bf27d175-cc37-4945-9d1d-7fb81d89534b": {
+   "naam": "Tandartspraktijk TM Tandartsen",
+   "plaats": "Apeldoorn",
+   "site": "tmtandartsen.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "a9b1835a-2b71-4bbb-ae37-9be71600f23c": {
+   "naam": "Tandartspraktijk Nijman",
+   "plaats": "Harderwijk",
+   "site": "www.tandartspraktijkfhnijman.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "09cf7028-ab7e-4720-a895-b65f06a19a66": {
+   "naam": "Tandarts van Pelt",
+   "plaats": "Purmerend",
+   "site": "www.tandartsvanpelt.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "8bd3798a-2298-4d1a-af16-4da5ffbb0547": {
+   "naam": "Tandartspraktijk Leonora",
+   "plaats": "Sneek",
+   "site": "www.tandartsleonora.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "3e55e2aa-1766-4357-bfa8-9cb01e8efd61": {
+   "naam": "Tandartspraktijk de Koppel",
+   "plaats": "Arnhem",
+   "site": "www.tandartspraktijkdekoppel.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "9ec72d7c-5965-4b4f-8638-6bf11e574237": {
+   "naam": "Tandartspraktijk Najem",
+   "plaats": "Nijmegen",
+   "site": "www.tandartsvanvlijmen.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "a8240d94-25d9-4cfa-9ef5-ef751c94d7f3": {
+   "naam": "Tandartspraktijk Rabenstein",
+   "plaats": "Enschede",
+   "site": "www.drrabenstein.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "5aac3651-9c56-491e-8290-d5ef7c42ebc8": {
+   "naam": "Tandartspraktijk van Luijk",
+   "plaats": "Almere",
+   "site": "www.tandartsvanluijk.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "14d8b8b8-3619-40d0-b199-d08d23c5bc76": {
+   "naam": "Tandartspraktijk Coenen",
+   "plaats": "Lelystad",
+   "site": "www.tandartscoenen.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "24087bb5-9b0f-4af0-81b0-bcaccd5a1a04": {
+   "naam": "Tandartspraktijk Pouw",
+   "plaats": "Prinsenbeek",
+   "site": "www.tandartsprincenhage.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "0bf82716-de42-4b95-aef0-c5670bd42845": {
+   "naam": "Tandartspraktijk van Turenhout",
+   "plaats": "Breda",
+   "site": "www.tandartsvanturenhout.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "8c1676c8-29ee-4904-95db-ee60c336d29d": {
+   "naam": "Tandartspraktijk Ypkemeule",
+   "plaats": "Ede",
+   "site": "www.tandartspraktijk-ypkemeule.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "60850c8c-7be4-4e02-a991-61e2f7034510": {
+   "naam": "Tandartspraktijk Geraeds",
+   "plaats": "Hoensbroek",
+   "site": "www.tandartsgeraeds.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "c78b4ae0-5ed3-4aa6-a0ab-e2f42f7ef6d9": {
+   "naam": "Tandartspraktijk De Oude Toren",
+   "plaats": "Eindhoven",
+   "site": "www.tandartspraktijkdeoudetoren.n",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "08524d5f-1a86-4032-b4f2-cbcdcf189c6a": {
+   "naam": "Tandartspraktijk Otten",
+   "plaats": "Eindhoven",
+   "site": "www.tandartsotten.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "7e8c2eb4-014b-4ed1-ab3f-08bc10123975": {
+   "naam": "Veenstra Tandartspraktijk & Implantologie",
+   "plaats": "Heino",
+   "site": "www.tpriesmeijer.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "a146c8a7-6581-42e0-906e-7bae20c676be": {
+   "naam": "Tandartspraktijk Van Rij Mondzorg",
+   "plaats": "Veenendaal",
+   "site": "www.vanrij-mondzorg.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "07bf98e9-66a1-4969-b7e5-31cbf120b914": {
+   "naam": "Uniek Tandprothetiek & Mondzorg",
+   "plaats": "Baarle-Nassau",
+   "site": "ubentuniek.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "f6b3d5c0-4308-43bd-96b3-681d26d4abee": {
+   "naam": "Tandartspraktijk Prodens All-on-4",
+   "plaats": "Hendrik-Ido-Ambacht",
+   "site": "www.allon4.nu",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "2d81541c-0550-40ab-9c15-81ecf1db7f2c": {
+   "naam": "Samenwerkende Tandartsen Raamsdonkveer Dongemond",
+   "plaats": "Raamsdonksveer",
+   "site": "www.tandarts-raamsdonksveer.n",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "72a34818-35fa-451b-a37b-a2175cbe7ad3": {
+   "naam": "Tandartspraktijk De Tuinen",
+   "plaats": "Bleiswijk",
+   "site": "tandartspraktijk-detuinen.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "db3cddea-88c8-4750-aeb8-56f949e412c5": {
+   "naam": "Tandartspraktijk Middelhof",
+   "plaats": "Borculo",
+   "site": "www.tandartspraktijkmiddelhof.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "859d1ed3-a3ea-44df-be67-9c69b334d4b7": {
+   "naam": "Tandartsen Spreij & Van der Goes",
+   "plaats": "Bennekom",
+   "site": "tandartsenspreijvandergoes.n",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "ec94b05e-b62e-46e8-bd6f-1b8c0bb6ab26": {
+   "naam": "Tandartspraktijk Altenhof",
+   "plaats": "Borne",
+   "site": "www.altenhof.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "aca41905-5a54-4a53-924a-a3becd81e1e7": {
+   "naam": "Tandartspraktijk Geraeds",
+   "plaats": "Hoensbroek",
+   "site": "tandartsgeraeds.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "1048edcc-7d2d-4533-8278-3b38ff07dc0e": {
+   "naam": "Tandartspraktijk van den Hil",
+   "plaats": "Delft",
+   "site": "www.tandartsvandenhil.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "2bf2aa40-89e3-4871-96ae-f3f174553e69": {
+   "naam": "Tandartspraktijk Re",
+   "plaats": "Drunen",
+   "site": "tdstudio.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "d5cdb1b5-d2a4-406a-9b1f-dc3fe5357581": {
+   "naam": "Tandartspraktijk Peppellaan",
+   "plaats": "Emmeloord",
+   "site": "www.tandartspraktijkpeppellaan.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "474234c6-d2c9-4d27-b12c-5f8de656dd9e": {
+   "naam": "Tandartspraktijk Menger",
+   "plaats": "Haren Gn",
+   "site": "tandartspraktijkmenger.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "31dfe3f7-e25b-4727-b4ce-fd7ecaa62d43": {
+   "naam": "Tandartspraktijk Kuiters",
+   "plaats": "Leiderdorp",
+   "site": "www.tandartskuiters.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "3806e0d2-23a7-479b-9cb8-60ae1c6cfa6f": {
+   "naam": "Tandartspraktijk Lo",
+   "plaats": "Heerlen",
+   "site": "www.tandartsloheerlen.net",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "ce110e8b-35b5-4988-a741-027acadf618c": {
+   "naam": "Tandartspraktijk Appelman",
+   "plaats": "Heiloo",
+   "site": "www.tandartspraktijkappelman.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "06d2d90a-fe5c-40af-9ebf-57efc428a393": {
+   "naam": "Tandartspraktijk Huizen",
+   "plaats": "Huizen",
+   "site": "www.tandartspraktijkhuizen.com",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "6b9db324-2587-42b5-b947-5aae92f4f909": {
+   "naam": "Tandartspraktijk Element",
+   "plaats": "Malden",
+   "site": "www.tandartsprakijkelement.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "8529e5c7-d8b1-4873-b9f8-afaf66fc6cbd": {
+   "naam": "Tandartspraktijk Uilenberg",
+   "plaats": "Renkum",
+   "site": "www.tandartspraktijkuilenberg.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "3a9011d4-acfe-4cf3-998c-f560a41bf64d": {
+   "naam": "Tandartspraktijk Beukinga",
+   "plaats": "Ruinen",
+   "site": "www.tandartsbeukinga.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "0627df4e-0626-4ad1-ad67-f61b9c3afcca": {
+   "naam": "Tandartspraktijk Van der Staay",
+   "plaats": "Sint-Michielsgestel",
+   "site": "www.tandartsvanderstaay.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "16b648ad-3cf0-417f-95c2-2b4bab8dc2ae": {
+   "naam": "Tandartspraktijk Thorn",
+   "plaats": "Thorn",
+   "site": "www.tpthorn.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "6f703eb3-39e1-4fe0-9aef-9615908f9fed": {
+   "naam": "Tandartspraktijk Breedveld Tandartsen",
+   "plaats": "Tiel",
+   "site": "www.tandarts-breedveld.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "feb1118b-373a-4825-8cb2-9f2e3de3d559": {
+   "naam": "Tandartsenpraktijk Puntenburg",
+   "plaats": "Vleuten",
+   "site": "www.puntenburgmondzorg.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "88d31147-ea5c-46cb-b195-6a631d735240": {
+   "naam": "Tandartspraktijk van Vessem",
+   "plaats": "Woerden",
+   "site": "www.tandartsvanvessem.nls",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "5d87b5a7-d166-439c-aa2a-b1b3718e91a3": {
+   "naam": "Tandartspraktijk Vermaas",
+   "plaats": "Zevenaar",
+   "site": "www.tandartsvermaas.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "809b4210-c3da-4d10-8b45-559f2dec8fa9": {
+   "naam": "Tandarts de Kleijn-Tuynman",
+   "plaats": "Zevenbergschen Hoek",
+   "site": "www.tandartsdekleijn.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "a0038e3e-5abb-40ea-81d8-9b83a5673c6f": {
+   "naam": "Tandartspraktijk Pott",
+   "plaats": "Zoetermeer",
+   "site": "www.tandartspott.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "caad225f-f24e-4b87-8019-5567165af9e2": {
+   "naam": "Centrum voor keramische implantologie CVKI",
+   "plaats": "Schagen",
+   "site": "www.cvki.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "6ba14bce-657a-4e65-9e9b-27ffb9bd4644": {
+   "naam": "Tandartsenpraktijk AOC",
+   "plaats": "Amsterdam",
+   "site": "www.tandartsenpraktijk-aoc.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "5a7886e1-2749-4b1c-bc31-bd11881c8816": {
+   "naam": "Tandartspraktijk Steigereiland",
+   "plaats": "Amsterdam",
+   "site": "www.tandartsopijburg.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "da36ea34-e28f-4765-84b6-79a3bf2e667b": {
+   "naam": "Tandartspraktijk DDTL",
+   "plaats": "Koog aan de Zaan",
+   "site": "www.ddtlp.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "b27235fa-5c81-4465-8e4d-f37b718ccf1a": {
+   "naam": "Praktijk voor Tandheelkunde Loes",
+   "plaats": "Groningen",
+   "site": "tandartsloes.tandartsennet.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "9dcb9d88-ab5e-4c76-b3ce-2b3540f99a33": {
+   "naam": "Tandartspraktijk Friedrich",
+   "plaats": "Burgh-Haamstede",
+   "site": "tandartsenburghhaamstede.tandartsennet.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "b06c2b1b-a870-4a98-8adb-7187429b0c8b": {
+   "naam": "Tandartspraktijk Weeshuis",
+   "plaats": "Nijmegen",
+   "site": "tandartsenweeshuis.tandartsennet.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "4ce5f905-39dd-4561-8d81-25e6f4ef8e1d": {
+   "naam": "Tandartspraktijk Booij",
+   "plaats": "Winsum",
+   "site": "tfc-winsum.tandartsennet.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "b0323036-e008-4e3f-ac01-35675f6d54e6": {
+   "naam": "Tandartspraktijk Galecop",
+   "plaats": "Nieuwegein",
+   "site": "tandartsabayazid.uwtandartsonline.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "ba5bf661-e351-4009-8fa6-881c3b04dc75": {
+   "naam": "Tandartspraktijk Mihai",
+   "plaats": "Nieuw-Vennep",
+   "site": "tandartsmihai.tandartsennet.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "9ead6c70-6e92-4bcd-86c7-62085322f840": {
+   "naam": "Tandartspraktijk Phaily",
+   "plaats": "Schiedam",
+   "site": "www.tandartsjongkoen.tandartsennet.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "de84e2bc-e9c6-4ddb-8cb1-4da5d40b062e": {
+   "naam": "Tandartspraktijk Smith",
+   "plaats": "Haren Gn",
+   "site": "albertsmith.tandartsennet.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "6ebd0954-5df8-48bd-9399-90d6728a3257": {
+   "naam": "Tandartspraktijk Vinkhuizen",
+   "plaats": "Groningen",
+   "site": "tandartspraktijkvinkhuizen.praktijkinfo.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "e39fe544-470d-49c2-aeba-053aba1b84f3": {
+   "naam": "Tandheelkundig Centrum Molenstraat",
+   "plaats": "Oldenzaal",
+   "site": "tc-molenstraat.tandartsennet.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "e879c620-2e77-42cc-b679-68212aef6bc1": {
+   "naam": "Tandartsenpraktijk Dichteren",
+   "plaats": "Doetinchem",
+   "site": "tandartsendichteren.tandartsennet.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "715d4e4e-6a5c-47ab-b446-ea19375dbaeb": {
+   "naam": "Tandartsenpraktijk Galileo",
+   "plaats": "Veldhoven",
+   "site": "tandartspraktijkgalileo.tandartsennet.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "cea055f1-ea9d-4519-86d2-ad84b42ea8dd": {
+   "naam": "Tandartspraktijk Kraak",
+   "plaats": "Bergen (NH)",
+   "site": "tandartspraktijkkraak.praktijkinfo.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "85b51cba-2b35-45f6-8b93-05b75ac62038": {
+   "naam": "Tandartspraktijk Mondzorg Poeldijk",
+   "plaats": "Poeldijk",
+   "site": "mondzorgpoeldijk.tandartsennet.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "3ca628fc-643b-4731-b536-3fce5514f6f6": {
+   "naam": "Tandartspraktijk Mondzorgcentrum Axel",
+   "plaats": "Axel",
+   "site": "hmulder.tandartsennet.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "32a1410a-1e67-4923-a759-2cd57ddb6a04": {
+   "naam": "Tandartspraktijk Durville",
+   "plaats": "'s-Gravenhage",
+   "site": "tandartspraktijkafdurville.tandartsennet.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "e4610ee1-1e13-41c0-8146-0df3d86b3e7a": {
+   "naam": "Tandartspraktijk Linthorst Den Haag",
+   "plaats": "'s-Gravenhage",
+   "site": "linthorstdenhaag.tandartsennet.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "dab53605-202b-49fc-b487-deaf1d5fca95": {
+   "naam": "Tandartspraktijk Schoustra - Kempees",
+   "plaats": "'s-Gravenhage",
+   "site": "tandartsschoustra.tandartsennet.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "5427baca-ecd0-4d93-8286-4c151ebabf91": {
+   "naam": "Tandartspraktijk Van Musschenbroek Greve",
+   "plaats": "'s-Gravenhage",
+   "site": "www.musschenbroek.tandartsennet.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "d58d2468-c933-4401-8edb-7a7abafcc233": {
+   "naam": "Tandartspraktijk aan de Hogeweg",
+   "plaats": "Amsterdam",
+   "site": "praktijkhogeweg.praktijkinfo.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "f879528f-8cb1-4ba4-b446-401258958429": {
+   "naam": "Tandartspraktijk de Groot",
+   "plaats": "Amsterdam",
+   "site": "tandartspraktijk-jajmdegroot.tandartsennet.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "c5e105fa-1c32-45c5-aa3e-ba17d15a1025": {
+   "naam": "Tandartspraktijk Tjin",
+   "plaats": "Amsterdam",
+   "site": "tandartstjin.tandartsennet.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "94cd3fd4-d804-49a6-b0e4-f7022ab7e145": {
+   "naam": "Tandartspraktijk Jan Steenstraat",
+   "plaats": "Groningen",
+   "site": "tpjansteenstraat.tandartsennet.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "e71dd623-3a73-44b1-84cc-1015786daef8": {
+   "naam": "Praktijk voor Orale Implantologie en Algemene Tandheelkunde",
+   "plaats": "Leiden",
+   "site": "vanwesterveld.praktijkinfo.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "e5c9fd5e-6d5e-46ee-adab-f929aa46f758": {
+   "naam": "Tandartspraktijk Koning",
+   "plaats": "Haarlem",
+   "site": "koning.tandartsennet.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "0babce89-a13b-4269-aa45-b4b8863f4c88": {
+   "naam": "Tandarts Eijsink",
+   "plaats": "Rotterdam",
+   "site": "eystand.tandartsennet.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "c890286e-1388-44ef-b86a-ab30552bff59": {
+   "naam": "Tandartspraktijk Binda",
+   "plaats": "Rotterdam",
+   "site": "binda.uwtandartsonline.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "40deeada-08a1-4335-a1a4-895b4da9e236": {
+   "naam": "Tandartspraktijk Stegmann",
+   "plaats": "Rotterdam",
+   "site": "stegmann.tandartsennet.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "989bd67d-3e1b-4572-b113-81aeb5f0ff14": {
+   "naam": "Tandartspraktijk van Yperen",
+   "plaats": "Rotterdam",
+   "site": "dvyperen.tandartsennet.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "cffaff24-4feb-421a-b00a-9c41a3448a30": {
+   "naam": "Tandartspraktijk Adolfsen",
+   "plaats": "Arnhem",
+   "site": "tandartsadolfsen.tandartsennet.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "fe254f8e-50af-407f-9e2d-3cdecabff97d": {
+   "naam": "Tandartsenpraktijk Többen en Volllebregt",
+   "plaats": "Almelo",
+   "site": "tobben-vollebregt.tandartsennet.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "8fb6cc2a-1e5f-4e87-94b4-bbd08fad8bac": {
+   "naam": "Tandartspraktijk Essers",
+   "plaats": "Maastricht",
+   "site": "essers.tandartsennet.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "c903cb84-c1cd-4baa-b7dc-9e7a3e68c133": {
+   "naam": "Tandartspraktijk Jonker-Moeken",
+   "plaats": "Eindhoven",
+   "site": "jonkermoeken.tandartsennet.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "12f610d5-76b3-48d1-aa16-6134c01f3e73": {
+   "naam": "Tandartspraktijk Donkersloot",
+   "plaats": "Eindhoven",
+   "site": "donkersloot.tandartsennet.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "9250f06b-5ece-4ce9-9a0c-a7f432ddfbbf": {
+   "naam": "Tandartsen Geerestein",
+   "plaats": "Alphen aan den Rijn",
+   "site": "tandartsen-geerestein.tandartsennet.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "3bba5122-ea44-457e-b56a-f1d87f6cd000": {
+   "naam": "Praktijk voor Parodontologie/Implantologie Axel",
+   "plaats": "Axel",
+   "site": "implantologieaxel.tandartsennet.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "41fee071-8fd6-4590-97ad-864513fd3f17": {
+   "naam": "Tandartspraktijk Schobben & Schmeits Tandartsen",
+   "plaats": "Landgraaf",
+   "site": "maatschapschobbenschmeits.tandartsennet.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "10b8149f-fe6e-4e77-b98d-476f413718a1": {
+   "naam": "Tandartspraktijk Mulder",
+   "plaats": "Axel",
+   "site": "hmulder.tandartsennet.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "2d2aa075-f8bc-42e9-951e-d7478c9c5d73": {
+   "naam": "Tandartspraktijk Zeldenrust",
+   "plaats": "Hoofddorp",
+   "site": "tandartszeldenrust.tandartsennet.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "e0d2fd6d-e636-45be-930f-a59832e2cc19": {
+   "naam": "Tandartspraktijk van Rijswijck",
+   "plaats": "Druten",
+   "site": "tandartsdruten.tandartsennet.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "e7d696ff-e9b5-45ba-b6f6-6ba58f814ad4": {
+   "naam": "Tandartspraktijk J.G.M. Knippers",
+   "plaats": "Eibergen",
+   "site": "www.jgmknippers.tandartsennet.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "eac34e82-0a46-4fcf-aabc-bc01ff33295d": {
+   "naam": "Tandartspraktijk van Giffen / van Giffen-Plat",
+   "plaats": "Emmeloord",
+   "site": "vangiffen.tandartsennet.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "d339d831-c681-4c29-aa5b-712e45d8dd34": {
+   "naam": "Tandartspraktijk Eikenboom",
+   "plaats": "Heerjansdam",
+   "site": "www.eikenboom.tandartsennet.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "9d77020f-15eb-42a0-bcc9-94f4a41ee5a1": {
+   "naam": "Tandheelkundig Centrum Kastanjehoeve",
+   "plaats": "Hendrik-Ido-Ambacht",
+   "site": "kastanjehoeve.tandartsennet.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "bd720064-c3ec-4254-8d6d-07641000c8c4": {
+   "naam": "Tandartsenpraktijk Tivoli",
+   "plaats": "Hulst",
+   "site": "www.tivoli.tandartsennet.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "f554338d-8573-47eb-8acd-6d090fe3095d": {
+   "naam": "Tandartspraktijk Carsouw",
+   "plaats": "Kampen",
+   "site": "www.tandartspraktijkcarsouw.tandartsennet.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "bf0c3e11-cb56-4718-81a7-502a8082d523": {
+   "naam": "Tandartspraktijk Een Tandje Hoger",
+   "plaats": "Krimpen aan den IJssel",
+   "site": "eentandjehoger.tandartsennet.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "20450a2d-1d02-441b-98aa-6fc77744d54f": {
+   "naam": "Tandartspraktijk Holthuysen-Esbach",
+   "plaats": "Leidschendam",
+   "site": "holthuysenesbach.tandartsennet.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "95b4df9d-f8b1-44a5-bb7b-efb8c24efedd": {
+   "naam": "Tandartspraktijk Goekoop",
+   "plaats": "Nieuwegein",
+   "site": "tandartsenpraktijkpafgoekoop.tandartsennet.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "502f7905-ab03-45c0-ab96-c18864b92f6d": {
+   "naam": "Tandartspraktijk Popescu",
+   "plaats": "Nuenen",
+   "site": "tandartspraktijkpopescu.tandartsennet.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "2d9527c5-0d91-4911-8aae-678e133973db": {
+   "naam": "Tandartspraktijk de Folter",
+   "plaats": "Riel",
+   "site": "tandartspraktijkdefolter.tandartsennet.nl/?HTTPSHASH",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "f7db1c9e-db04-4f2b-a2c7-20533b2e1da4": {
+   "naam": "Tandartspraktijk de Stigter",
+   "plaats": "Veere",
+   "site": "tandartpraktijkdestigter.tandartsennet.nl/?articleid=143074",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "e5d3cb29-9682-42e9-be7b-67d6851392aa": {
+   "naam": "Tandartspraktijk Draga",
+   "plaats": "Amersfoort",
+   "site": "www.tandartsdraga.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "994b960e-75a4-4a2d-83b2-f9aa6f48ff0b": {
+   "naam": "Tandartspraktijk TandZorg Vechtstreek",
+   "plaats": "Maarssen",
+   "site": "www.tandzorgvechtstreek.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "ce07507c-db21-4bab-8d53-b8f8e2960df4": {
+   "naam": "Tandartsenpraktijk van Mill",
+   "plaats": "Amsterdam",
+   "site": "tandartsvanmill.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "c6f523f2-c791-4560-a3c9-75ade14d9eeb": {
+   "naam": "Tandartspraktijk van den Dool",
+   "plaats": "Maasland",
+   "site": "www.tandartssrvandendool.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "4b46301a-83ed-4cb8-8fcb-b54ba486a3cf": {
+   "naam": "Tandartsenpraktijk Waddinxveen",
+   "plaats": "Waddinxveen",
+   "site": "www.tandarts-waddinxveen.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "ad0e202c-0b52-4eb9-8bf9-3617d634df8c": {
+   "naam": "TP Zandvoort",
+   "plaats": "Zandvoort",
+   "site": "www.tpzandvoort.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "11131510-7236-4b68-ba05-b971daeb2f03": {
+   "naam": "Tand Care Eibergen",
+   "plaats": "Eibergen",
+   "site": "www.tandcare.com",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "6c1f7200-4b8d-4857-a572-4dc97dca56d3": {
+   "naam": "Tandartspraktijk Tandzorg op Maat Leeuwarden",
+   "plaats": "Leeuwarden",
+   "site": "tandzorgopmaatleeuwarden.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "6febb755-bf62-4fbf-918d-b05beb108e7b": {
+   "naam": "Tandartspraktijk Tandzorg Op Maat Almere Poort",
+   "plaats": "Almere",
+   "site": "tandzorgalmerepoort.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "d6171060-7b41-40eb-8291-9152a17bfd33": {
+   "naam": "Tandartspraktijk Driel",
+   "plaats": "Driel",
+   "site": "www.tandartspraktijkdriel.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "f10b78b9-3a03-48cd-b7c9-b6a9e131fd4e": {
+   "naam": "DGI Tandartsen",
+   "plaats": "Kampen",
+   "site": "www.dgitandartsen.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "0a363734-1ce1-4496-bcfb-8ca1bccdfe3a": {
+   "naam": "Tandartspraktijk Mondzorg Praktijk Zuidas",
+   "plaats": "Amsterdam",
+   "site": "www.mondzorgpraktijkzuidas.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "b7b5850e-3732-4d99-8832-4c8811c1699c": {
+   "naam": "Tandartspraktijk Mondzorg Doesburg",
+   "plaats": "Doesburg",
+   "site": "www.mondzorgdoesburg.com",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "8e67aa9e-4f9a-4dcb-8d81-2e83ba177832": {
+   "naam": "Tandartspraktijk Blok",
+   "plaats": "'s-Gravenhage",
+   "site": "www.tandartspraktijkblok.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "15481c33-171b-415f-90c9-b25e066b03f6": {
+   "naam": "Tandartspraktijk Azar",
+   "plaats": "Aalsmeer",
+   "site": "www.tpazar.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "5bf97c11-acce-4d75-aa6d-85f877c270ca": {
+   "naam": "Tandartspraktijk Braaksma",
+   "plaats": "Oosterbeek",
+   "site": "tandartsbraaksma.tandartsennet.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "d4cffe96-f0f4-4350-b7a8-f4fdb8ff2918": {
+   "naam": "Tandartspraktijk Klein Nagelvoort",
+   "plaats": "Apeldoorn",
+   "site": "www.tandartskleinnagelvoort.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "8e5c738f-d301-4234-b865-f898647dca87": {
+   "naam": "Tandartspraktijk PW3 Mondzorg",
+   "plaats": "Apeldoorn",
+   "site": "loeff.tandartsennet.nl/team",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "ecfbbf80-3df3-4c95-a736-8611c13db889": {
+   "naam": "Tandartspraktijk Steenbeek",
+   "plaats": "Helmond",
+   "site": "tandartspraktijksteenbeek.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "96c8c479-3fe5-4274-a1b4-35d5d7936b33": {
+   "naam": "Tandartspraktijk Langeveld",
+   "plaats": "Bussum",
+   "site": "www.tandartslangeveld.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "7f35cf2a-0e78-4bad-8620-aa528a6e7f20": {
+   "naam": "Tandartspraktijk Tonkelaar",
+   "plaats": "Oranjewoud",
+   "site": "tandartstonkelaar.tandartsennet.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "c8f996c9-39f4-43bb-a270-0d7f423520f4": {
+   "naam": "Tandartsenpraktijk Leiden",
+   "plaats": "Leiden",
+   "site": "www.dentalcareleiden.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "70dcfad9-a058-4740-9c2a-6bbc5c0f3000": {
+   "naam": "Tandartsenpraktijk Lanenburg Orodent",
+   "plaats": "Heerenveen",
+   "site": "orodent.tandartsennet.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "742d2266-38a6-4896-b143-39262eda8601": {
+   "naam": "Tandartspraktijk Van Straalen",
+   "plaats": "Spijkenisse",
+   "site": "vanstraalen.tandartsennet.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "822c2170-aa56-4fe9-8576-c5cbb69ceef1": {
+   "naam": "Tandartspraktijk Willemsen",
+   "plaats": "Wijchen",
+   "site": "www.tandartspwillemsen.tandartsennet.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "99c41aaf-081a-47ac-b944-ef1786a1f803": {
+   "naam": "Tandartspraktijk Best",
+   "plaats": "Zaandam",
+   "site": "tandartsbest.tandartsennet.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "dcd4a047-2b38-4172-ade9-cb6db43a6384": {
+   "naam": "Tandartspraktijk Bui-Chan",
+   "plaats": "Rijswijk",
+   "site": "www.tandartsbuichan.com",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "4e423d0d-de91-43af-a6c3-32caaf1e8df4": {
+   "naam": "Tandartspraktijk de By",
+   "plaats": "Wormer",
+   "site": "www.tandartsinwormer.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "7a86b884-9587-4053-9edb-80927ae595b4": {
+   "naam": "Tandartspraktijk Ten Bokkel en Heijne",
+   "plaats": "IJmuiden",
+   "site": "www.bokhei.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "d14883b9-4d2e-4d99-a6aa-c819e1fbe974": {
+   "naam": "Tandartspraktijk TandartsGezond",
+   "plaats": "Leeuwarden",
+   "site": "www.tandartsgezond.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "98603b89-53cc-4731-b165-13eee3b3dc49": {
+   "naam": "Praktijk voor Esthetische Tandheelkunde Amsterdam",
+   "plaats": "Amsterdam",
+   "site": "praktijk-voor-esthetische-tandheelkunde.business.site",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "957ef79f-9802-48a5-b2aa-8de5632fec3f": {
+   "naam": "Biologische Tandarts Blok",
+   "plaats": "Heiloo",
+   "site": "biologisch-tandarts-blok.business.site",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "56c6e645-72d1-4104-a79e-0a44e3557a35": {
+   "naam": "Tandartspraktijk Schroeder-Marchant",
+   "plaats": "Koog aan de Zaan",
+   "site": "maatschap-schroeder-marchant.business.site",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "96dda655-76c0-4f52-b171-d414376e9bcc": {
+   "naam": "Tandartspraktijk Maes",
+   "plaats": "Baexem",
+   "site": "de-tandartspraktijk-maes-bv.business.site",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "7acf3f3e-3e85-46f8-8e8c-620e77ce1bd9": {
+   "naam": "Tandartspraktijk Hoekstra",
+   "plaats": "Heerenveen",
+   "site": "tandarts-g-hoekstra.business.site",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "ae2c4423-7856-4ab9-9aae-d077ac11a94f": {
+   "naam": "Tandartspraktijk Oldemarkt",
+   "plaats": "Oldemarkt",
+   "site": "tandartspraktijk-oldemarkt.business.site",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "7802e6d6-2692-4807-b7bc-457172ed6506": {
+   "naam": "Astina Dental Tandartspraktijk",
+   "plaats": "'s-Gravenhage",
+   "site": "www.astinadental.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "f584cd8b-e9bf-48f5-b615-24f1b351f4c8": {
+   "naam": "Bogaard Kliniek",
+   "plaats": "Rijswijk",
+   "site": "www.bogaardkliniek.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "97af3031-2d04-4f5e-87a0-5630db1024b5": {
+   "naam": "Tandartspraktijk Spangen",
+   "plaats": "Rotterdam",
+   "site": "www.tandartsspangen.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "71fdf891-e623-426e-940d-58b4e94d8ebe": {
+   "naam": "Dental Haaglanden",
+   "plaats": "'s-Gravenhage",
+   "site": "dentalhaaglanden.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "b0f1a191-1956-4a1d-8461-fdca9ddf81f4": {
+   "naam": "Dental Masters Larikslaan",
+   "plaats": "Rotterdam",
+   "site": "www.dentalmasterslarikslaan.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "6b4589a0-24c7-42c6-a435-9084ade1452e": {
+   "naam": "Tandartsprakijk Mondzorg Centrum Eyckholt",
+   "plaats": "Roosteren",
+   "site": "www.mondcentrumeyckholt.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "74b7a127-a419-47d6-bfa9-a3014b00400c": {
+   "naam": "Tandartspraktijk Mondzorg Dudokplein",
+   "plaats": "Rotterdam",
+   "site": "www.mondzorgdudokplein.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "6a6fbdef-0e24-4134-b548-e49e40bf7967": {
+   "naam": "Westerpark Tandartsenkliniek",
+   "plaats": "Amsterdam",
+   "site": "www.westerparktandartsenkliniek.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "ce834d36-aa23-4e27-aed6-349b5c049e7b": {
+   "naam": "Signorello Dental Arts",
+   "plaats": "Amsterdam",
+   "site": "www.cosmetischetandheelkundekliniek.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "bc71f4cf-ccc6-49da-b559-63cd764466a8": {
+   "naam": "Tandartspraktijk Marjan Drinkwaard",
+   "plaats": "Amsterdam",
+   "site": "www.marjandrinkwaard.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "b11bc6bc-913f-44d5-b3a5-6780fa443fcb": {
+   "naam": "Dental Clinics Bloemendaal",
+   "plaats": "Bloemendaal",
+   "site": "www.dental-clinics.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "cda1fb5b-cf5a-4272-9aaf-eed3a1339785": {
+   "naam": "Tandartspraktijk Giard",
+   "plaats": "Boskoop",
+   "site": "www.tandartsgiard.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "7a746b61-cb9e-4628-b581-e350bba3f5e8": {
+   "naam": "Tandartspraktijk Wassens",
+   "plaats": "Arkel",
+   "site": "www.tpwassens.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "057035b4-02f3-4662-977b-10aa343c27bd": {
+   "naam": "Tandartspraktijk van der Veen",
+   "plaats": "Coevorden",
+   "site": "www.tandartsenpraktijkvanderveen.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "9e981d0f-1f25-490c-9692-df252c45fb74": {
+   "naam": "Tandartspraktijk Müller & Passage",
+   "plaats": "Heerlen",
+   "site": "www.tandartspassage.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "650a1b35-7fdb-44c4-84ce-fca5e4ff8e68": {
+   "naam": "Tandartspraktijk De Biezenkamp",
+   "plaats": "Leusden",
+   "site": "www.tandartspraktijkdebiezenkamp.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "4da350f7-57bb-404a-8738-84f1960b7a14": {
+   "naam": "Tandartspraktijk Oldambt | Midwolda",
+   "plaats": "Midwolda",
+   "site": "tandartspraktijkcommies.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "7b6f667e-e068-4a41-8563-0fa5dade8ccf": {
+   "naam": "Tandartspraktijk Smilde",
+   "plaats": "Smilde",
+   "site": "www.tpsm.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "bf0ca283-7ee3-4187-8086-f0d6670e061f": {
+   "naam": "Tandartspraktijk Schagen",
+   "plaats": "Amersfoort",
+   "site": "tandartsschagen.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "5b193356-aad0-40a4-8e93-bdb202c0e04d": {
+   "naam": "Tandartspraktijk Menzel",
+   "plaats": "Putten",
+   "site": "www.tandartsmenzel.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "27c657fb-bd54-4d38-bf88-f3d25ea52e99": {
+   "naam": "Shaam Dental CliniC",
+   "plaats": "Haarlem",
+   "site": "shaamdental.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "ba2a105c-8be4-4cbf-bc2e-5fdf05ad9994": {
+   "naam": "Tandartspraktijk Huurdeman",
+   "plaats": "Utrecht",
+   "site": "www.tp-huurdeman.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
+  },
+  "dde39338-3ee4-4dbc-977e-d4b9f88b6cf9": {
+   "naam": "Tandartspraktijk Yousfi",
+   "plaats": "Sliedrecht",
+   "site": "tandartsyousfi.nl",
+   "gaat_naar": "website bestaat niet meer",
+   "gezien": "2027-01-02"
   }
  }
 }
